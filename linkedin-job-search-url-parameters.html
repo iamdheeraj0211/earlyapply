@@ -23,7 +23,7 @@
   "headline": "LinkedIn job search URL parameters that still work (tested)",
   "description": "Which LinkedIn job search URL codes work in 2026, logged out and logged in: f_TPR, f_AL, f_EA, f_WT and more. Tested, with copy-paste links and a URL builder.",
   "datePublished": "2026-11-05",
-  "dateModified": "2026-11-16",
+  "dateModified": "2026-11-29",
   "image": "https://earlyapplyai.com/img/share.jpg",
   "mainEntityOfPage": "https://earlyapplyai.com/linkedin-job-search-url-parameters.html",
   "author": {
@@ -102,7 +102,7 @@
 </script>
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="guide.css?v=2">
 <style>
   .tool { margin: 18px 0 0; padding: 20px; border-radius: 14px; background: var(--ui); border: 1px solid var(--ui-line); }
   .tool .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -156,7 +156,7 @@
 }
 </script>
 </head>
-<body>
+<body class="guide-v2">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -167,28 +167,43 @@
   </div>
 </header>
 
-<section class="hero">
+<section class="hero hero--v2">
   <div>
     <span class="kicker">LinkedIn job search guide</span>
     <h1>LinkedIn job search URL parameters that still work</h1>
     <p class="byline">By <a href="https://iamdheeraj0211.github.io/">Dheeraj</a> · Last tested 5 Nov 2026 · Updated Nov 2026</p>
-    <div class="toolbar">
-      <img src="logo.png" alt="" width="40" height="40">
-      <p><strong>Don't want to edit the URL?</strong> EarlyApply adds 15m, 30m and 1h buttons to LinkedIn.</p>
-      <a class="btn" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add to Chrome, free</a>
-    </div>
   <div class="answer">
     <strong>Short answer:</strong> these work both logged out and logged in: <code>keywords</code>, <b><code>f_TPR</code></b> (date posted), <b><code>f_AL=true</code></b> (Easy Apply) and <b><code>f_EA=true</code></b> (under 10 applicants). <code>f_WT</code> (workplace type) works only logged in. <b><code>sortBy=DD</code>, <code>f_E</code> and <code>f_JT</code> do nothing</b>, whatever other guides say.
   </div>
-    <div class="acts">
-      <a class="alt guide-edge" data-edge-alt href="https://microsoftedge.microsoft.com/addons/detail/hnjfgommfnihplmlicjdfkheokdmnnep">Add to Edge, free</a>
-      <a class="alt" href="#params">See the full table &darr;</a>
-      <a class="alt" href="#builder">Build a link &darr;</a>
+    <div class="ways">
+      <div class="way way--main">
+        <span class="way__tag">Way 1 · Stay logged in</span>
+        <strong class="way__title">Click ★ Newest jobs</strong>
+        <p>No code sorts the list newest first. The free EarlyApply extension adds this button to LinkedIn. It lists your search newest first, from LinkedIn's public job list.</p>
+        <div class="acts way__install">
+          <a class="btn" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add to Chrome, free</a>
+          <a class="alt guide-edge" data-edge-alt href="https://microsoftedge.microsoft.com/addons/detail/hnjfgommfnihplmlicjdfkheokdmnnep">Add to Edge, free</a>
+        </div>
+        <div class="send">
+          <p><strong>On your phone?</strong> EarlyApply works in Chrome and Edge on a computer.</p>
+          <div class="acts">
+            <button type="button" class="btn" id="send-btn">Send this page to my computer</button>
+            <a class="send__mail" href="mailto:?subject=LinkedIn%20job%20search%20URL%20codes&amp;body=https%3A%2F%2Fearlyapplyai.com%2Flinkedin-job-search-url-parameters.html">Email it to myself</a>
+          </div>
+          <p id="send-done" role="status"></p>
+        </div>
+      </div>
+      <div class="way">
+        <span class="way__tag">Way 2 · Nothing to install</span>
+        <strong class="way__title">Build your own link</strong>
+        <p>Use the tested codes, for example <code>f_TPR=r3600</code> for the last hour. The time codes work fully only logged out, so open that link in a private window. The list is not sorted by date.</p>
+        <a class="way__link" href="#builder">Build a link &darr;</a> &nbsp; <a class="way__link" href="#params">See the full table &darr;</a>
+      </div>
     </div>
   </div>
   <figure class="shot">
-    <picture><source srcset="img/hero-fresh.webp" type="image/webp"><img src="img/hero-fresh.jpg" alt="EarlyApply time buttons (15m, 30m, 1h) on the LinkedIn jobs page" width="500" height="440" fetchpriority="high"></picture>
-    <figcaption>EarlyApply time buttons on LinkedIn (demo screenshot, made-up jobs)</figcaption>
+    <picture><img src="img/g-newest.webp" alt="EarlyApply on LinkedIn: the Newest jobs button and a list of jobs posted 2, 3, 5, 11 and 13 minutes ago, newest first" width="500" height="577" fetchpriority="high"></picture>
+    <figcaption>The ★ Newest jobs list, newest first (demo screenshot, made-up jobs)</figcaption>
   </figure>
 </section>
 
@@ -217,7 +232,7 @@
     <p>Two more, not tested logged in: <code>f_SB2</code> (salary) and <code>f_JIYN</code> did nothing logged out. <code>f_C</code> (company, uses company ID numbers) is offered by the logged-out page, and we did not test it.</p>
 
     <div class="answer">
-      <strong>Logged in? Your 1-hour filter is really a 24-hour filter.</strong> LinkedIn's AI search treats <code>f_TPR=r3600</code> as 24 hours, and no code sorts the list newest first. <a href="#cta">EarlyApply</a> adds time buttons that hide older jobs, and a ★ Newest jobs list, right inside the page.
+      <strong>Logged in? Your 1-hour filter is really a 24-hour filter.</strong> LinkedIn's AI search treats <code>f_TPR=r3600</code> as 24 hours, and no code sorts the list newest first. EarlyApply's <a href="#cta">★ Newest jobs</a> button lists your search newest first, from LinkedIn's public job list.
     </div>
 
     <h2 id="how-we-tested">How we tested</h2>
@@ -273,7 +288,7 @@
 
     <div class="toolbar">
       <img src="logo.png" alt="" width="40" height="40">
-      <p><strong>Tired of editing links?</strong> EarlyApply adds one-click time buttons to the LinkedIn page. Free, no account.</p>
+      <p><strong>Logged in and want newest first?</strong> EarlyApply adds a ★ Newest jobs button to LinkedIn. Free, no account.</p>
       <a class="btn" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add to Chrome, free</a>
     </div>
 
@@ -289,14 +304,14 @@
       <span class="kicker">The one-click way</span>
       <h2 id="skip-the-codes-use-earlyapply">Skip the codes: use EarlyApply</h2>
       <p>EarlyApply is a free Chrome and Edge extension that works while you are logged in, right on the LinkedIn page.</p>
-      <ul>
-        <li>One-click buttons: 15m, 30m, 1h, 3h, 6h, 12h</li>
-        <li>★ Newest jobs: your search, newest first</li>
-        <li>Hides promoted, reposted and old jobs</li>
-        <li>Job Radar: a desktop alert within minutes of a new job being posted</li>
+      <ul class="cta__grid">
+        <li>★ Newest jobs: your search from LinkedIn's public job list, newest first, without logging out</li>
+        <li>15m, 30m, 1h to 12h buttons hide older jobs already on the page</li>
+        <li>Job Radar checks LinkedIn's newest jobs every 5 minutes (you can pick 3) and alerts you while a LinkedIn Jobs tab is open</li>
+        <li>Hides promoted, reposted and old jobs that slip in</li>
       </ul>
       <figure class="shot" style="margin: 0 0 26px">
-        <picture><source srcset="img/fresh-jobs.webp" type="image/webp"><img src="img/fresh-jobs.jpg" alt="EarlyApply time buttons (15m, 30m, 1h) on the LinkedIn jobs page, with sample jobs" width="880" height="550" loading="lazy"></picture>
+        <picture><source srcset="img/fresh-jobs.webp" type="image/webp"><img src="img/fresh-jobs.jpg" alt="EarlyApply on LinkedIn's new search: the Newest jobs button and the time buttons, with sample jobs" width="880" height="550" loading="lazy"></picture>
         <figcaption>EarlyApply on the LinkedIn jobs page (sample jobs shown)</figcaption>
       </figure>
       <a class="btn" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add EarlyApply to Chrome, free</a>
@@ -372,19 +387,22 @@
     document.querySelectorAll('[data-edge-alt]').forEach(function (p) { p.hidden = true; });
   })();
 
-  // Phones, tablets, Firefox and Safari cannot install the extension: say so next to the button (one short line).
+  // Phones, tablets, Firefox and Safari cannot install: swap the store buttons for "send to my computer".
+  // Nothing is sent to us: it opens the device's own share sheet, or copies the link.
   (function () {
     var ua = navigator.userAgent;
     var can = /Chrome\//.test(ua) && !/Mobi|Android|iPhone|iPad|iPod|CriOS|FxiOS/.test(ua);
     if (can) return;
-    var anchor = document.querySelector('.acts, .hero__cta');
-    if (!anchor) return;
-    var p = document.createElement('p');
-    p.className = 'device-note';
-    p.setAttribute('role', 'note');
-    p.style.cssText = 'margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--muted,#55695f);max-width:46ch';
-    p.textContent = 'EarlyApply works in Chrome and Edge on a computer. Open this page on your computer to install it.';
-    anchor.insertAdjacentElement('afterend', p);
+    document.documentElement.classList.add('no-install');
+    var url = 'https://earlyapplyai.com/linkedin-job-search-url-parameters.html';
+    var done = document.getElementById('send-done');
+    document.getElementById('send-btn').addEventListener('click', function () {
+      if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+      if (!navigator.clipboard) { done.textContent = url; return; }
+      navigator.clipboard.writeText(url).then(
+        function () { done.textContent = 'Link copied. Open it on your computer.'; },
+        function () { done.textContent = url; });
+    });
   })();
 </script>
 </body>
