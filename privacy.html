@@ -54,12 +54,12 @@
   <header class="doc-hero">
     <p class="eyebrow">Privacy policy</p>
     <h1>Your data stays in your browser.</h1>
-    <p class="meta">Effective date: November 2, 2026</p>
-    <p class="intro">EarlyApply is a Chrome extension that helps you find and apply to LinkedIn jobs soon after they're posted. This policy explains what information EarlyApply handles and where it stays. EarlyApply is made by Dheeraj, an independent developer. It is not affiliated with, endorsed by or sponsored by LinkedIn.</p>
+    <p class="meta">Effective date: November 29, 2026</p>
+    <p class="intro">EarlyApply is a Chrome and Edge extension that helps you find and apply to LinkedIn jobs soon after they're posted. This policy explains what information EarlyApply handles and where it stays. EarlyApply is made by Dheeraj, an independent developer. It is not affiliated with, endorsed by or sponsored by LinkedIn.</p>
     <ul class="summary" aria-label="In short">
-      <li><b>Stays with you</b><span>Everything EarlyApply stores stays in your own Chrome browser.</span></li>
-      <li><b>No server</b><span>EarlyApply has no server. It does not collect, send, sell or share your data.</span></li>
-      <li><b>No data collected</b><span>No analytics, no tracking, no advertising, no cookies of its own.</span></li>
+      <li><b>Stays with you</b><span>Everything EarlyApply stores stays in your own browser.</span></li>
+      <li><b>No server</b><span>EarlyApply has no server. It does not collect, sell or share your LinkedIn data. Your job search goes only to LinkedIn.</span></li>
+      <li><b>No data collected</b><span>The extension has no analytics, no tracking, no advertising and no cookies of its own.</span></li>
       <li><b>You apply</b><span>It never applies to jobs, fills in forms or sends anything on LinkedIn for you.</span></li>
     </ul>
   </header>
@@ -89,7 +89,7 @@
         <li><strong>Easy Apply forms (Saved answers):</strong> the text of the questions on the form, to show which of your saved answers fits. When you click <em>Save</em> or <em>Update</em> on the Saved answers card, EarlyApply reads the answer you typed in that field so it can save it. It never types into, clicks or submits LinkedIn's forms.</li>
         <li><strong>Application confirmations (Daily goal):</strong> LinkedIn's "Your application was sent" message, or your "Yes" to LinkedIn's "Did you apply?" question, to count applications toward your daily goal.</li>
       </ul>
-      <p>This information is processed in your browser. It is not sent to the developer or to anyone else.</p>
+      <p>This information is processed in your browser. It is not sent to the developer. Your search is sent only to LinkedIn (see section 3).</p>
       </section>
       <section id="stores">
         <h2><span>02</span>What EarlyApply stores, and where</h2>
@@ -119,10 +119,11 @@
       </section>
       <section id="network">
         <h2><span>03</span>Network requests</h2>
-      <p>EarlyApply does not send your data anywhere. In particular:</p>
+      <p>EarlyApply sends nothing from LinkedIn to the developer. In particular:</p>
       <ul>
         <li><strong>The label check</strong> asks linkedin.com for the top of a job page, the same page you would open yourself, from your own signed-in browser. What it finds stays on your computer. Nothing is sent to the developer or to any other site.</li>
-        <li><strong>Job Radar</strong> works by reloading the LinkedIn search page in your own browser, like pressing refresh. It does not use any other server.</li>
+        <li><strong>★ Newest jobs and Job Radar</strong> ask LinkedIn's public job list for your search, newest first. The request has your search words, location and some search filters. It goes only to LinkedIn, without your LinkedIn sign-in cookies.</li>
+        <li><strong>Job Radar</strong> also reloads the LinkedIn search page in your own browser, like pressing refresh.</li>
         <li><strong>Paid licenses (only if you buy one):</strong> if paid plans are offered and you enter a license key, EarlyApply sends that key to the payment provider (for example Dodo Payments or Lemon Squeezy) to check that it's valid. Only the key is sent. While EarlyApply is free, this never happens.</li>
         <li><strong>Links you click:</strong> "Feedback" opens a Gmail message to the developer in a new tab, and "Connect with Dheeraj" opens a LinkedIn profile. Nothing is sent unless you choose to send that email.</li>
       </ul>
@@ -136,6 +137,7 @@
             <tr><td>Access to <code>www.linkedin.com</code></td><td>To show the filter bar, Job Radar and the Saved answers card on LinkedIn Jobs pages. EarlyApply runs on no other website.</td></tr>
             <tr><td><code>storage</code></td><td>To save your settings, Job Radar's watched search, Saved answers and your daily goal, as described above.</td></tr>
             <tr><td><code>activeTab</code></td><td>So the toolbar popup can show and change the filters for the LinkedIn tab you're looking at.</td></tr>
+            <tr><td><code>sidePanel</code></td><td>To show the EarlyApply screen in the browser's side panel. It opens only after you click.</td></tr>
             <tr><td><code>offscreen</code></td><td>To play Job Radar's short alert sound.</td></tr>
             <tr><td><code>alarms</code></td><td>While Job Radar is on, to check once a minute that its tab is still working, and reload it if it got stuck (for example after your computer woke from sleep).</td></tr>
             <tr><td><code>notifications</code> (optional, asked only if you turn on desktop alerts)</td><td>To show a desktop alert when Job Radar finds new jobs.</td></tr>
@@ -152,8 +154,8 @@
         <li>It does not apply to jobs, send messages, or click or submit anything on LinkedIn for you.</li>
       </ul>
       <p>The use of information received by EarlyApply complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/policies" rel="noopener">Chrome Web Store User Data Policy</a>, including its Limited Use requirements.</p>
-      <p><b>This website is separate from the extension.</b> The pages of this website (the home page and the guides) use Google Analytics to count visits and clicks on the store buttons. It sets cookies in your browser. The extension itself has no analytics, and nothing from the extension or from LinkedIn is ever sent to Google Analytics. You can block it with your browser's tracking protection or an ad blocker.</p>
-      <p>If you remove EarlyApply, a short optional survey opens on this website. It sends only the reason you pick, any text you choose to type, the extension version and browser name (Chrome or Edge), and an email address only if you choose to add one. We use the email only to reply to you and never share it. If you close the page after picking a reason, the reason alone is still saved.</p>
+      <p><b>This website is separate from the extension.</b> The pages of this website use Google Analytics to count visits and clicks on the store buttons. It sets cookies in your browser. The extension itself has no analytics, and nothing from LinkedIn is sent to Google Analytics. You can block it with your browser's tracking protection or an ad blocker.</p>
+      <p>If you remove EarlyApply, a short optional survey opens on this website. The page address includes the extension version. Google Analytics counts that the page opened after a removal, with that version, and records a reason when you pick one. It never gets your typed text or email. The survey answers are saved in a Google Form: the reason you pick, any text you type, the extension version and browser name (Chrome or Edge), and your email only if you add it. We use the email only to reply to you and never share it. If you close the page after picking a reason, the reason is still saved, with any text you typed.</p>
       </section>
       <section id="choices">
         <h2><span>06</span>Your choices and deleting your data</h2>
