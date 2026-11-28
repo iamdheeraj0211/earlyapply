@@ -124,7 +124,7 @@
       </label>
         <button class="btn btn--primary" id="send" type="submit" disabled>Send</button>
       </div>
-      <p class="small">Sends only the reason you pick, the text you type, your extension version and browser name (Chrome or Edge), and your email only if you add it (used only to reply). If you close this page after picking a reason, the reason is still saved, with any text you typed. <a href="privacy.html">Privacy</a> · Need help? <a href="https://mail.google.com/mail/?view=cm&fs=1&to=connect.earlyapply@gmail.com" target="_blank" rel="noopener">connect.earlyapply@gmail.com</a></p>
+      <p class="small">Sends only the reason you pick, the text you type, your extension version and browser name (Chrome or Edge), and your email only if you add it (used only to reply). If you close this page after picking a reason, only the reason is still saved (with the version and browser name). Your text and email are saved only when you press Send. <a href="privacy.html">Privacy</a> · Need help? <a href="https://mail.google.com/mail/?view=cm&fs=1&to=connect.earlyapply@gmail.com" target="_blank" rel="noopener">connect.earlyapply@gmail.com</a></p>
     </form>
 
     <div class="thanks" id="thanks" role="status">
@@ -280,13 +280,13 @@
     });
 
     // If the tab is closed after a reason is picked but before Send, the reason alone is still saved (once).
-    // WHAT: marks the row so it can be told apart from a full answer. WHY: many people click a reason and leave.
+    // WHAT: sends the reason, version and browser, never the typed text or email; the note marks the row. WHY: many people click a reason and leave, and typed words are theirs until they press Send.
     function saveUnsent() {
       if (sent || pageHidden || !reason()) return;
       pageHidden = true;
       var b = new URLSearchParams();
       b.set('entry.1864451872', reason());
-      b.set('entry.87981366', (document.getElementById('more').value.slice(0, 480) + ' (reason only, Send not pressed)').trim());
+      b.set('entry.87981366', '(reason only, Send not pressed)');
       b.set('entry.1393908508', versionBrowser);
       fetch(FORM, { method: 'POST', mode: 'no-cors', body: b, keepalive: true }).catch(function () {});
     }
