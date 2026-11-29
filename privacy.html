@@ -19,23 +19,9 @@
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js); what the site counts is in analytics.js -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4STR109LDN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-4STR109LDN');
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="chromewebstore.google.com"], a[href*="microsoftedge.microsoft.com"]');
-    if (!a) return;
-    gtag('event', 'store_click', {
-      store: a.href.indexOf('microsoftedge') > -1 ? 'edge' : 'chrome',
-      page_path: location.pathname,
-      transport_type: 'beacon'
-    });
-  });
-</script>
+<script defer src="analytics.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -154,8 +140,8 @@
         <li>It does not apply to jobs, send messages, or click or submit anything on LinkedIn for you.</li>
       </ul>
       <p>The use of information received by EarlyApply complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/policies" rel="noopener">Chrome Web Store User Data Policy</a>, including its Limited Use requirements.</p>
-      <p><b>This website is separate from the extension.</b> The pages of this website use Google Analytics to count visits and clicks on the store buttons. It sets cookies in your browser. The extension itself has no analytics, and nothing from LinkedIn is sent to Google Analytics. You can block it with your browser's tracking protection or an ad blocker.</p>
-      <p>If you remove EarlyApply, a short optional survey opens on this website. The page address includes the extension version. Google Analytics counts that the page opened after a removal, with that version, and records a reason when you pick one. It never gets your typed text or email. The survey answers are saved in a Google Form: the reason you pick, any text you type, the extension version and browser name (Chrome or Edge), and your email only if you add it. We use the email only to reply to you and never share it. If you close the page after picking a reason, only the reason is still saved, with the version and browser name. Your text and email are saved only when you press Send.</p>
+      <p><b>About this website.</b> The EarlyApply extension has no analytics, and nothing from your LinkedIn pages is sent to Google Analytics. This website is separate: it uses Google Analytics so we can see which pages help people and make them better. It sets cookies in most countries. For visitors in the European Economic Area, the United Kingdom and Switzerland, its cookies are turned off, and Google receives limited data without them. It counts things like visits, scrolling and button or link clicks, including which page and button, and whether your device can use the extension. Our store links also say which page and button you came from. What you type in our link builder or survey is not sent to Google Analytics. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>. Prefer not to be counted? You can use your browser's tracking protection or an ad blocker.</p>
+      <p>If you remove EarlyApply, a short optional survey opens on this website. The page address includes the extension version. Google Analytics counts that the page opened after a removal, with that version, and records the reason when you pick one and when you press Send. It never gets your typed text or email. The survey answers are saved in a Google Form: the reason you pick, any text you type, the extension version and browser name (Chrome or Edge), and your email only if you add it. We use the email only to reply to you and never share it. If you close the page after picking a reason, only the reason is still saved, with the version and browser name. Your text and email are saved only when you press Send.</p>
       </section>
       <section id="choices">
         <h2><span>06</span>Your choices and deleting your data</h2>

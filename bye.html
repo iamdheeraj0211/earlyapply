@@ -59,15 +59,9 @@
   .bye.done form, .bye.done .side-ask { display: none; }
   .bye.done .thanks, .bye.done .side-thanks { display: block; }
 </style>
-<!-- Google tag (gtag.js): counts which reason was clicked. No text is sent to Analytics. -->
+<!-- Google tag (gtag.js): no page view here; no typed text is sent to Analytics. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4STR109LDN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  // No normal page view here: a person who left must not count as a visit. One custom event is sent below instead.
-  gtag('config', 'G-4STR109LDN', { send_page_view: false });
-</script>
+<script src="analytics.js" data-no-pageview></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -263,6 +257,8 @@
       event.preventDefault();
       if (sent || !reason()) return;
       sent = true;
+      // The final reason, once, on Send (reason and version only). WHY: 'uninstall_reason' counts every change of choice.
+      if (typeof gtag === 'function') gtag('event', 'uninstall_survey_sent', { reason: reason(), version: version || 'unknown' });
       var body = new URLSearchParams();
       body.set('entry.1864451872', reason());
       body.set('entry.87981366', document.getElementById('more').value.slice(0, 500));

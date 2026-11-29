@@ -112,29 +112,16 @@
   .tool .checks label { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--fg); font-weight: 500; }
   .tool .out { margin: 18px 0 0; padding: 14px 16px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font: 14px/1.6 var(--mono); word-break: break-all; }
   .tool .acts2 { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 0; align-items: center; }
+  .tool button.alt { padding: 0; border: 0; background: none; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
   .tool button.copy { padding: 11px 20px; border-radius: 999px; border: 0; font: inherit; font-weight: 700; cursor: pointer; background: var(--accent); color: var(--accent-ink); }
   .tool .note { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
   td.ok { color: var(--accent); font-weight: 700; }
   td.no { color: var(--red); font-weight: 700; }
   @media (max-width: 600px) { .tool .row { grid-template-columns: 1fr; } }
 </style>
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js); what the site counts is in analytics.js -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4STR109LDN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-4STR109LDN');
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="chromewebstore.google.com"], a[href*="microsoftedge.microsoft.com"]');
-    if (!a) return;
-    gtag('event', 'store_click', {
-      store: a.href.indexOf('microsoftedge') > -1 ? 'edge' : 'chrome',
-      page_path: location.pathname,
-      transport_type: 'beacon'
-    });
-  });
-</script>
+<script defer src="analytics.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -281,7 +268,7 @@
       <div class="out" id="out" aria-live="polite"></div>
       <div class="acts2">
         <button type="button" class="copy" id="copy">Copy link</button>
-        <a class="alt" id="go" href="#" target="_blank" rel="noopener">Open on LinkedIn &rarr;</a>
+        <button type="button" class="alt" id="go">Open on LinkedIn &rarr;</button>
       </div>
       <p class="note">Works best in a private window (logged out). Logged in, LinkedIn treats anything shorter than 24 hours as 24 hours. This builder runs in your browser and sends nothing anywhere.</p>
     </div>
@@ -363,10 +350,11 @@
       if ($('ea').checked) parts.push('f_EA=true');
       var u = 'https://www.linkedin.com/jobs/search/?' + parts.join('&');
       $('out').textContent = u;
-      $('go').href = u;
       return u;
     }
     ['kw', 'loc', 'tpr', 'al', 'ea'].forEach(function (id) { $(id).addEventListener('input', build); $(id).addEventListener('change', build); });
+    // Opens the link from a button. WHY: a real link would hold the typed words, and Analytics records outbound links.
+    $('go').addEventListener('click', function () { window.open(build(), '_blank', 'noopener'); });
     $('copy').addEventListener('click', function () {
       var u = build(), b = $('copy');
       function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1500); }

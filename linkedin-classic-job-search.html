@@ -81,23 +81,9 @@
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="guide.css?v=2">
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js); what the site counts is in analytics.js -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4STR109LDN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-4STR109LDN');
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="chromewebstore.google.com"], a[href*="microsoftedge.microsoft.com"]');
-    if (!a) return;
-    gtag('event', 'store_click', {
-      store: a.href.indexOf('microsoftedge') > -1 ? 'edge' : 'chrome',
-      page_path: location.pathname,
-      transport_type: 'beacon'
-    });
-  });
-</script>
+<script defer src="analytics.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
