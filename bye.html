@@ -136,6 +136,7 @@
       <h2>What was the main reason you removed it?</h2>
       <p class="sub">One click is enough.</p>
       <label class="why"><input type="radio" name="why" value="I found a job"> I found a job</label>
+      <label class="why"><input type="radio" name="why" value="I'm not looking for a job right now"> I'm not looking for a job right now</label>
       <label class="why"><input type="radio" name="why" value="Promoted / reposted jobs still showed"> Promoted / reposted jobs still showed</label>
       <label class="why"><input type="radio" name="why" value="It hid jobs I wanted to see"> It hid jobs I wanted to see</label>
       <label class="why"><input type="radio" name="why" value="It didn't work on LinkedIn's new AI search"> It didn't work on LinkedIn's new AI search</label>
@@ -143,6 +144,9 @@
       <label class="why"><input type="radio" name="why" value="Job Radar alerts were too many or too loud"> Job Radar alerts were too many or too loud</label>
       <label class="why"><input type="radio" name="why" value="It slowed down or broke LinkedIn"> It slowed down or broke LinkedIn</label>
       <label class="why"><input type="radio" name="why" value="I didn't see what it does"> I didn't see what it does</label>
+      <label class="why"><input type="radio" name="why" value="I thought it would apply for me"> I thought it would apply for me</label>
+      <label class="why"><input type="radio" name="why" value="It's missing a feature I need"> It's missing a feature I need</label>
+      <label class="why"><input type="radio" name="why" value="I was only trying it"> I was only trying it</label>
       <label class="why"><input type="radio" name="why" value="Something else"> Something else</label>
       <label class="more">Anything to add? (optional)
         <textarea id="more" maxlength="500" placeholder="Found a job? Tell us how. Something missing or broken? Tell us that too."></textarea>
@@ -240,6 +244,26 @@
         head: 'It adds a small bar above your LinkedIn job list.', text: 'It hides old, promoted and repeated jobs and alerts you to new ones. The guide shows every feature, with screenshots.', guide: 'Read the guide: how to use EarlyApply', guideHref: 'how-to-use-earlyapply.html?from=bye', mail: 'Tell us what was unclear',
         subject: 'EarlyApply: I could not tell what it does',
         body: 'Hi,\n\nWhat I expected EarlyApply to do:\n\nWhat I saw after installing it:\n\nThanks'
+      },
+      "I'm not looking for a job right now": {
+        head: 'Thanks for trying EarlyApply.', text: 'Good luck with what comes next. If you want to tell us anything, we’re happy to read it.', mail: 'Write an email',
+        subject: 'EarlyApply feedback',
+        body: 'Hi,\n\nWhat I want to tell you:\n\nThanks'
+      },
+      'I thought it would apply for me': {
+        head: 'EarlyApply doesn’t apply for you, and that’s on purpose.', text: 'It helps you see new jobs early, so you can apply yourself. The guide shows what it does.', guide: 'Read the guide: how to use EarlyApply', guideHref: 'how-to-use-earlyapply.html?from=bye', mail: 'Tell us what you expected',
+        subject: 'EarlyApply: I thought it would apply for me',
+        body: 'Hi,\n\nWhat I expected EarlyApply to do:\n\nWhere I got that idea:\n\nThanks'
+      },
+      "It's missing a feature I need": {
+        head: 'Which feature do you need?', text: 'Write it in the box below, or email us.', mail: 'Tell us the feature',
+        subject: 'EarlyApply: a feature I need',
+        body: 'Hi,\n\nThe feature I need:\n\nThanks'
+      },
+      'I was only trying it': {
+        head: 'Thanks for trying it.', text: 'If anything was unclear or missing, we’d like to know.', mail: 'Write an email',
+        subject: 'EarlyApply feedback',
+        body: 'Hi,\n\nWhat was unclear or missing:\n\nThanks'
       },
       'Something else': {
         head: 'Tell us more in the box below, or email us.', text: 'We reply to every email.', mail: 'Write an email',
