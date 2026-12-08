@@ -23,8 +23,8 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "EarlyApply",
-  "alternateName": "EarlyApply browser extension for LinkedIn",
+  "name": "EarlyApply AI",
+  "alternateName": ["EarlyApply", "EarlyApply browser extension for LinkedIn"],
   "description": "EarlyApply is a free browser extension for Chrome and Edge, not a job board. For LinkedIn job search: Newest jobs lists your search newest first from LinkedIn's public job list, plus a last-hour filter, new-job alerts, and one-click filters to hide promoted, reposted, viewed, applied and staffing-agency jobs. An Easy Apply menu shows only Easy Apply jobs or hides them.",
   "applicationCategory": "BrowserApplication",
   "featureList": [
@@ -49,13 +49,15 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "name": "EarlyApply", "url": "https://earlyapplyai.com/" },
-    { "@type": "Organization", "name": "EarlyApply", "url": "https://earlyapplyai.com/", "logo": "https://earlyapplyai.com/logo.png",
+    { "@type": "WebSite", "name": "EarlyApply AI", "alternateName": "EarlyApply", "url": "https://earlyapplyai.com/" },
+    { "@type": "Organization", "name": "EarlyApply AI", "alternateName": "EarlyApply", "url": "https://earlyapplyai.com/", "logo": "https://earlyapplyai.com/logo.png",
       "description": "EarlyApply is an independent Chrome and Edge extension for LinkedIn job search. It is not affiliated with LinkedIn.",
       "sameAs": ["https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo", "https://microsoftedge.microsoft.com/addons/detail/hnjfgommfnihplmlicjdfkheokdmnnep", "https://www.youtube.com/watch?v=ML56Fx-zRr8"] }
   ]
 }
 </script>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="fonts.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -63,10 +65,34 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Is EarlyApply really free?",
+   "name": "Is EarlyApply free?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Every feature, including Job Radar, is free. No account, no card."
+    "text": "The LinkedIn filters and alerts are free. At launch the resume maker is free too, and you get 2 job resumes and 20 job scores to try."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which AI do you use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Claude, made by Anthropic. It thinks before it answers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it apply to jobs for me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. You read the job and apply yourself."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will it invent things about me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lines come from your profile or the answers you confirm, and checks run after the AI writes. Read your resume before you send it."
    }
   },
   {
@@ -79,665 +105,308 @@
   },
   {
    "@type": "Question",
-   "name": "Why does my browser say EarlyApply can “read and change your data on www.linkedin.com”?",
+   "name": "Does it work on my phone?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "This is the browser's standard wording. EarlyApply needs this access to read the job cards, add its filter bar and hide the jobs you choose. The warning names only LinkedIn. EarlyApply never applies to jobs for you."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does it apply to jobs for me?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No, and that's on purpose. You read the job and apply yourself. EarlyApply just gets you there first."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How fast are the alerts?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Job Radar checks your search every 5 minutes (you can choose from 3 minutes to 1 hour) and alerts you when it finds a new job."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does it work in Microsoft Edge?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes, it's on the Edge Add-ons store too, and works on LinkedIn's job search, including its new AI-powered search."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does it work on my phone or the LinkedIn app?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. EarlyApply is a browser extension for Chrome and Edge on a computer. It does not work in the LinkedIn app or in phone browsers."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does it work on Mac, and do I need to be logged in?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes to both. It runs in Chrome or Edge on Windows, Mac and Linux, and it works while you are logged in to LinkedIn."
+    "text": "No. It is a browser extension for Chrome and Edge on a computer."
    }
   }
  ]
 }
 </script>
-<link rel="icon" href="logo.png" type="image/png">
-<link rel="stylesheet" href="fonts.css">
 <style>
-:root {
-  --bg: #040908;
-  --bg-2: #08120f;
-  --fg: #eef5f2;
-  --muted: #8fa59e;
-  --faint: #70887f;
-  --line: rgba(255, 255, 255, 0.08);
-  --accent: #34f5b0;
-  --accent-ink: #04221a;
-  --red: #ff6b6b;
-  --ui: #111c19;          /* surface of the floating UI pieces */
-  --ui-line: rgba(52, 245, 176, 0.16);
-  --glow: rgba(52, 245, 176, 0.18);
-  --head: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: dark;
-}
-@media all {
-  :root:not([data-theme="dark"]) {
-    --bg: #f5f8f6; --bg-2: #eaf2ee; --fg: #0c1714; --muted: #4c615b; --faint: #62786f;
-    --line: rgba(10, 40, 32, 0.1); --accent: #057642; --accent-ink: #fff; --red: #d64545;
-    --ui: #ffffff; --ui-line: rgba(5, 118, 66, 0.2); --glow: rgba(5, 118, 66, 0.14);
-    color-scheme: light;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); overflow-x: hidden; }
-a { color: inherit; }
-img { display: block; max-width: 100%; }
-.wrap { width: min(1120px, 100% - 32px); margin: 0 auto; }
-h1, h2, h3 { font-family: var(--head); letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
-.kicker { color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+:root{--ink:#0c1714;--soft:#52665f;--faint:#9aaba5;--green:#057642;--blue:#0a66c2;--mark:#ffcf5c;--red:#b3341f;--grad:linear-gradient(105deg,#057642,#0a66c2);--head:'Space Grotesk',system-ui,sans-serif;color-scheme:light}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font:17px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#f8faf9;overflow-x:hidden}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3,.d{font-family:var(--head);letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+a{color:var(--blue)}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58% 92%,transparent 92%) no-repeat;background-size:100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+nav{display:flex;align-items:center;gap:26px;padding:18px 0;font-size:15px}
+nav b{margin-right:auto;font:700 20px var(--head)}
+nav a{color:var(--soft);text-decoration:none}
+.btn{display:inline-block;padding:15px 30px;border-radius:99px;background:var(--grad);color:#fff!important;font-weight:700;text-decoration:none}
+nav .btn{padding:9px 18px;font-size:14px}
+.glow{position:absolute;inset:0 0 auto;height:900px;z-index:-1;background:radial-gradient(700px 460px at 8% 8%,rgba(5,118,66,.14),transparent 70%),radial-gradient(760px 500px at 94% 14%,rgba(10,102,194,.16),transparent 70%)}
 
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: translate .2s, box-shadow .2s; }
-.btn--go { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 40px var(--glow); }
-.btn--go:hover { translate: 0 -2px; box-shadow: 0 16px 50px color-mix(in srgb, var(--accent) 40%, transparent); }
-.link-play { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; color: var(--fg); }
-.link-play i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-style: normal; font-size: 13px; }
+.hero{text-align:center;padding:9vh 0 11vh}
+.hero h1{font-size:clamp(24px,2.6vw,36px)}
+.hero h1>span{display:block;margin-top:10px;font-size:clamp(40px,7.4vw,104px);line-height:1.02;letter-spacing:-.045em}
+.hero h1 .hl{-webkit-text-fill-color:#054f6e;white-space:nowrap;animation:sweep 1s .5s both}
+@keyframes sweep{from{background-size:0 100%}to{background-size:100% 100%}}
+.hero .d{margin:34px 0 26px;font-size:clamp(21px,2.6vw,34px);font-weight:700}
+.hero small{display:block;margin-top:14px;color:var(--soft);font-size:15px}
 
-/* ---------- Nav ---------- */
-.nav { position: absolute; inset: 0 0 auto; z-index: 5; }
-.nav .wrap { display: flex; align-items: center; height: 76px; gap: 28px; }
-.brand { display: flex; align-items: center; gap: 10px; font: 700 19px var(--head); text-decoration: none; }
-.nav nav { margin-left: auto; display: flex; gap: 26px; align-items: center; font-size: 15px; color: var(--muted); }
-.nav nav a { text-decoration: none; }
-.nav nav a:hover { color: var(--fg); }
-.nav .btn { padding: 10px 18px; font-size: 14px; }
+.asks{font:500 clamp(19px,2vw,24px) var(--head);color:var(--soft);padding-bottom:10px}
+.q{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:center;padding:72px 0}
+.q h2{font-size:clamp(28px,3.4vw,44px)}
+.q .why{margin-top:14px;color:var(--soft)}
+.q .we{margin-top:6px;font-weight:700}
+.show{font-family:var(--head);font-weight:500;font-size:clamp(25px,3.1vw,40px);line-height:1.45;letter-spacing:-.02em}
+.note{display:block;margin-top:18px;font:500 15px/1.5 Inter,sans-serif;color:var(--soft)}
+.miss{color:var(--red);text-decoration:underline wavy;text-decoration-thickness:2px;text-underline-offset:8px}
+.old{color:var(--faint);text-decoration:line-through;text-decoration-thickness:2px}
+.reply{display:block;color:var(--blue);margin-left:1.4em}
+.huge{font:700 clamp(52px,8vw,112px)/1.05 var(--head);letter-spacing:-.05em}
 
-/* ---------- Hero: one radar, as atmosphere ---------- */
-.hero { position: relative; padding: 130px 0 30px; text-align: center; isolation: isolate; overflow-x: clip; } /* the radar circle is wider than a phone */
-.hero__radar {
-  position: absolute; z-index: -1; left: 50%; top: 40px; width: 1100px; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
-  background: repeating-radial-gradient(circle, transparent 0 69px, color-mix(in srgb, var(--accent) 9%, transparent) 69px 70px);
-  -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 30%, transparent 70%);
-}
-.hero__radar::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0 290deg, color-mix(in srgb, var(--accent) 22%, transparent) 359deg, transparent 360deg);
-  animation: spin 8s linear infinite;
-}
-@keyframes spin { to { rotate: 360deg; } }
-.hero h1 { font-size: clamp(42px, 7.4vw, 88px); line-height: 1.02; max-width: 15ch; margin: 18px auto 0; }
-.hero h1 .strike { position: relative; color: var(--muted); white-space: nowrap; }
-.hero h1 .strike::after { content: ""; position: absolute; left: -4%; right: -4%; top: 54%; height: .09em; background: var(--red); rotate: -4deg; border-radius: 4px; transform-origin: left; animation: strike .7s 1s cubic-bezier(.6,0,.2,1) both; }
-@keyframes strike { from { scale: 0 1; } }
-.hero h1 em { font-style: normal; color: var(--accent); text-shadow: 0 0 40px var(--glow); }
-.hero p.lead { max-width: 560px; margin: 22px auto 0; color: var(--muted); font-size: 18px; }
-.hero__cta { display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 34px; }
-.hero__small { margin-top: 18px; font-size: 13.5px; color: var(--faint); }
-.hero__small a { color: var(--muted); }
+.path{padding:130px 0;text-align:left}
+.path h2{font-size:clamp(24px,2.4vw,32px);color:var(--soft);font-weight:500;margin-bottom:34px}
+.path p{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;font:700 clamp(34px,5.8vw,80px)/1.18 var(--head);letter-spacing:-.045em}
+.path p em{font:600 15px Inter,sans-serif;letter-spacing:0;color:var(--green)}
+.path p:nth-of-type(2){padding-left:6%}
+.path p:nth-of-type(3){padding-left:12%}
 
-/* Floating pieces of the real UI, drawn in our theme */
-.float { position: relative; height: 380px; margin-top: 44px; }
-.piece {
-  position: absolute; background: var(--ui); border: 1px solid var(--ui-line); border-radius: 14px; text-align: left;
-  box-shadow: 0 12px 32px rgba(10, 40, 32, .10), 0 2px 6px rgba(10, 40, 32, .06); animation: bob 6s ease-in-out infinite;
-}
-@keyframes bob { 50% { translate: 0 -10px; } }
-.chips { display: flex; gap: 6px; align-items: center; padding: 12px 14px; font-size: 13px; color: var(--muted); }
-.chips b { margin-right: 4px; color: var(--fg); font-size: 12px; }
-.chip { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); }
-.chip.on { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 700; }
-.job { display: flex; gap: 12px; align-items: center; padding: 14px 16px; min-width: 300px; }
-.logo { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9px; color: #fff; font-weight: 700; }
-.job b { display: block; font-size: 15px; }
-.job small { color: var(--muted); font-size: 13px; }
-.job small em { font-style: normal; color: var(--accent); font-weight: 600; }
-.tag-new { margin-left: auto; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); font-size: 11.5px; font-weight: 700; }
-.toast { width: 320px; padding: 14px 16px; background: #262a29; color: #fff; border-color: rgba(255,255,255,.08); font-size: 13px; line-height: 1.55; }
-.toast .from { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #b9c2bf; margin-bottom: 6px; }
-.toast b { display: block; font-size: 14.5px; margin-bottom: 2px; }
-.toast small { color: #aab3b0; }
-.you { padding: 12px 18px; font: 700 15px var(--head); background: var(--accent); color: var(--accent-ink); border: 0; box-shadow: 0 20px 60px var(--glow); }
-.you span { display: block; font: 600 11.5px var(--body); opacity: .75; }
+.li{padding:60px 0 110px;display:grid;grid-template-columns:6fr 6fr;gap:60px;align-items:center}
+.li h2,.maker h2,.pay h2{font-size:clamp(34px,4.6vw,62px)}
+.li .lead{margin:18px 0 28px;color:var(--soft);max-width:44ch}
+.feed{font:500 clamp(20px,2.3vw,30px)/1.9 var(--head);letter-spacing:-.02em}
+.feed span{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.feed i{font:500 14px Inter,sans-serif;color:var(--soft);white-space:nowrap}
+.feed .gone b{font-weight:500;color:var(--faint);text-decoration:line-through}
+.feed .gone i{color:var(--faint)}
+.feed .new b{font-size:1.25em}
+.feed .new i{color:var(--green);font-weight:700}
 
-.f1 { left: 2%; top: 30px; rotate: -4deg; }
-.f2 { left: 50%; top: 0; translate: -50% 0; animation-name: bobc; animation-delay: -2s; }
-@keyframes bobc { 50% { translate: -50% -10px; } }
-.f3 { right: 1%; top: 70px; rotate: 3deg; animation-delay: -4s; }
-.f4 { left: 10%; top: 210px; rotate: 2deg; animation-delay: -1s; }
-.f5 { left: 45%; top: 170px; rotate: -2deg; animation-delay: -3s; }
-.f6 { right: 8%; top: 250px; rotate: -3deg; animation-delay: -5s; }
+.maker{text-align:center;padding:90px 0}
+.maker h2{font-size:clamp(46px,8.6vw,124px);letter-spacing:-.05em}
+.maker p{margin:22px auto 6px;max-width:52ch;color:var(--soft)}
+.maker strong{display:block;margin-top:18px;color:var(--green)}
 
-/* ---------- How it works ---------- */
-.how { padding: 90px 0 0; }
-.how h2 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.08; }
-.how__steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.how__steps b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font: 700 17px var(--head); }
-.how__steps h3 { font-size: 20px; margin-top: 16px; }
-.how__steps p { margin: 8px 0 0; color: var(--muted); }
-.race__note { margin: 28px 0 0; color: var(--faint); font-size: 13.5px; }
+.pay{padding:100px 0 50px;text-align:center}
+.pay>p{margin-top:12px;color:var(--soft)}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;margin:56px 0 40px}
+.plans div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 8px}
+.plans h3{font-size:18px}
+.plans .p{font:700 clamp(46px,5.4vw,76px)/1 var(--head);letter-spacing:-.05em}
+.plans b{font-size:16px}
+.plans small{color:var(--soft);font-size:14px}
+.plans .best .p{font-size:clamp(66px,8.6vw,124px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plans .best h3{font-size:22px}
+.soon{margin-top:44px;color:var(--soft)}
 
-/* ---------- The race ---------- */
-.race { padding: 120px 0 40px; }
-.race h2, .chapter h2, .video h2, .private h2, .faq h2, .final h2 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.08; }
-.race__head { max-width: 680px; }
-.race__head p { color: var(--muted); font-size: 18px; margin: 16px 0 0; }
-.track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 70px; }
-.track::before, .track::after { content: ""; position: absolute; left: 0; top: 47px; height: 2px; border-radius: 2px; }
-.track::before { right: 0; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--red) 70%, transparent)); opacity: .25; }
-.track::after { width: var(--fill, 0%); background: linear-gradient(90deg, var(--accent), var(--red)); transition: width 1.6s cubic-bezier(.3,0,.2,1); }
-.stop { position: relative; padding-right: 18px; }
-.stop time { display: block; font: 700 22px var(--head); color: var(--muted); height: 34px; }
-.stop .dot { display: block; width: 14px; height: 14px; margin: 6px 0 22px; border-radius: 50%; background: var(--bg); border: 2px solid var(--faint); position: relative; z-index: 1; }
-.stop h3 { font-size: 18px; }
-.stop p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; }
-.stop .count { display: block; margin-top: 12px; font: 700 15px var(--head); color: var(--faint); }
-.stop--you time { color: var(--accent); }
-.stop--you .dot { width: 22px; height: 22px; margin: 2px 0 18px -4px; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 8px var(--glow), 0 0 30px var(--accent); }
-.stop--you .count { color: var(--accent); font-size: 26px; }
-.stop--late .count { color: var(--red); font-size: 26px; }
+.faq{max-width:760px;margin:0 auto;padding:90px 0 40px}
+.faq h2{font-size:34px;margin-bottom:18px}
+.faq details{border-bottom:1px solid #dbe5e1;padding:16px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq details p{margin-top:8px;color:var(--soft)}
+.guides{max-width:760px;margin:0 auto;padding:30px 0 70px;font-size:15px;line-height:2.1}
+.guides a{margin-right:20px}
+footer{padding:26px 0 60px;font-size:14px;color:var(--soft)}
+footer a{margin-right:18px;color:var(--soft)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+@media(max-width:820px){nav a:not(.btn){display:none}.q,.li{grid-template-columns:minmax(0,1fr);gap:26px;padding:48px 0}.path{padding:70px 0}.path p,.path p:nth-of-type(n){padding-left:0;margin-bottom:22px}.plans{grid-template-columns:1fr;gap:34px}.feed span{flex-wrap:wrap}}
 
-/* ---------- Video ---------- */
-.video { padding: 110px 0 20px; text-align: center; }
-.video p { color: var(--muted); margin: 14px 0 0; }
-.screen { position: relative; max-width: 980px; margin: 44px auto 0; border-radius: 20px; overflow: hidden; aspect-ratio: 16/9; background: #000; box-shadow: 0 24px 60px rgba(10, 40, 32, .22), 0 0 100px var(--glow); }
-.screen a, .screen iframe { display: block; width: 100%; height: 100%; border: 0; }
-.screen img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s; }
-.screen a:hover img { scale: 1.03; }
-.screen .play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent) 25%, transparent); animation: pulse 2.4s ease-out infinite; }
-.screen .play svg { width: 38px; margin-left: 5px; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); } 100% { box-shadow: 0 0 0 34px transparent; } }
+.anyjob{text-align:center;padding:30px 0 120px}
+.anyjob p{color:var(--soft);font-size:20px;margin-bottom:14px}
+.anyjob h2{font-size:clamp(32px,5vw,68px);letter-spacing:-.045em}
+.feat{font:700 clamp(30px,3.8vw,50px)/1.15 var(--head);letter-spacing:-.035em;text-wrap:balance}
+.q .huge{font-size:clamp(42px,5.4vw,76px)}
+.line{margin-top:14px;font-size:19px;max-width:46ch}
+.pts{list-style:none;margin-top:16px;color:var(--soft)}
+.pts li{padding:3px 0}
+.pts b{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.next{padding:110px 0 0}
+.next>h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:44px}
+.next .why{color:var(--soft);margin-bottom:8px}
+.also{padding:80px 0 0}
+.also>h2{font-size:30px;margin-bottom:26px}
+.also h3{font-size:22px;margin-bottom:8px}
+.also p{color:var(--soft);max-width:44ch;margin-bottom:18px}
+.also b{color:var(--green)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:44px}.anyjob{padding-bottom:60px}.next{padding-top:60px}}
+nav b i,footer b i{font-style:normal;color:var(--green)}
+footer b{display:block;margin-bottom:12px;font:700 18px var(--head);color:var(--ink)}
+.brag{text-align:center;padding:0 0 120px}
+.brag h2{font-size:clamp(40px,6.6vw,92px);letter-spacing:-.05em}
+.brag p{margin-top:20px;font:700 clamp(21px,2.6vw,32px) var(--head);color:var(--soft)}
+@media(max-width:820px){.brag{padding-bottom:60px}}
 
-/* ---------- Chapters (zig-zag, no cards) ---------- */
-.chapter { padding: 120px 0 0; }
-.chapter .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-.chapter:nth-of-type(even) .text { order: 2; }
-.num { display: block; font: 700 96px/0.9 var(--head); color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 55%, transparent); margin-bottom: 18px; }
-.chapter p { color: var(--muted); font-size: 17.5px; margin: 18px 0 0; }
-.chapter ul { list-style: none; padding: 0; margin: 22px 0 0; }
-.chapter li { position: relative; padding-left: 28px; margin: 10px 0; }
-.chapter li::before { content: ""; position: absolute; left: 0; top: 9px; width: 14px; height: 7px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); rotate: -45deg; }
-.stage { position: relative; min-height: 360px; display: grid; place-items: center; }
-.stage::before { content: ""; position: absolute; inset: 10% 5%; background: radial-gradient(closest-side, var(--glow), transparent); z-index: -1; }
-.stack { display: flex; flex-direction: column; gap: 10px; width: min(440px, 100%); }
-.stack .piece { position: relative; animation: none; }
-.age-old { opacity: .32; filter: grayscale(1); }
-.age-old small { text-decoration: line-through; }
-.gone { transition: opacity .6s, translate .6s, max-height .6s .3s, margin .6s .3s, padding .6s .3s; max-height: 90px; overflow: hidden; }
-.gone.out { opacity: 0; translate: 60px 0; max-height: 0; padding-block: 0; margin-top: -10px; border-width: 0; }
-.label { margin-left: auto; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red); }
-.hide-btn { margin-left: auto; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); font-size: 12px; font-weight: 700; transition: background .2s, color .2s, scale .15s; }
-.hide-btn.press { background: var(--accent); color: var(--accent-ink); scale: .93; }
-.forever { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 30px; font-size: 13px; color: var(--muted); }
-.fv-chip { padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 700; opacity: 0; scale: .8; transition: opacity .4s, scale .4s; }
-.fv-chip.in { opacity: 1; scale: 1; }
-.hidden-count { transition: opacity .4s; }
-.hidden-count { align-self: flex-end; font-size: 13px; color: var(--muted); }
-.hidden-count b { color: var(--fg); }
-.watching { display: flex; align-items: center; gap: 10px; padding: 12px 16px; font-size: 14px; }
-.pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: pulse 1.8s infinite; }
-.qa { padding: 16px 18px; }
-.qa small { display: block; color: var(--muted); font-size: 12.5px; }
-.qa div { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; font-weight: 600; }
-.copy { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); font-size: 12.5px; }
-.goal { padding: 16px 18px; }
-.goal .bar { height: 8px; border-radius: 8px; background: var(--line); margin-top: 10px; overflow: hidden; }
-.goal .bar i { display: block; width: 60%; height: 100%; background: var(--accent); border-radius: 8px; }
+/* draft 9: smaller type */
+.hero{padding:7vh 0 8vh}
+.hero h1{font-size:clamp(20px,2vw,26px)}
+.hero h1>span{font-size:clamp(32px,4.6vw,62px)}
+.hero .d{font-size:clamp(18px,1.8vw,23px);margin:24px 0 22px}
+.anyjob{padding:20px 0 80px}
+.anyjob p{font-size:17px}
+.anyjob h2{font-size:clamp(26px,3.1vw,42px)}
+.brag{padding-bottom:80px}
+.brag h2{font-size:clamp(30px,3.8vw,50px)}
+.brag p{font-size:clamp(18px,1.8vw,22px);margin-top:14px}
+.asks{font-size:clamp(17px,1.5vw,20px)}
+.q{padding:48px 0}
+.q h2{font-size:clamp(23px,2.3vw,30px)}
+.feat{font-size:clamp(25px,2.6vw,34px)}
+.q .huge{font-size:clamp(27px,3vw,40px)}
+.line{font-size:17px}
+.next{padding-top:70px}
+.next>h2{font-size:clamp(24px,2.4vw,32px);margin-bottom:30px}
+.path{padding:90px 0}
+.path h2{font-size:clamp(18px,1.7vw,22px);margin-bottom:22px}
+.path p{font-size:clamp(28px,3.6vw,48px)}
+.pay{padding-top:60px}
+.pay h2,.li h2,.maker h2{font-size:clamp(28px,3vw,40px)}
+.plans{margin:40px 0 32px}
+.plans .p{font-size:clamp(36px,3.6vw,48px)}
+.plans .best .p{font-size:clamp(50px,5.4vw,72px)}
+.plans .best h3{font-size:19px}
+.faq h2,.also>h2{font-size:26px}
+@media(max-width:820px){.anyjob{padding-bottom:50px}.brag{padding-bottom:50px}.q{padding:34px 0}.path{padding:60px 0}.next{padding-top:44px}}
 
-/* ---------- Privacy as type ---------- */
-.private { padding: 140px 0 0; text-align: center; }
-.zeros { display: flex; justify-content: center; gap: clamp(24px, 6vw, 90px); margin-top: 50px; flex-wrap: wrap; }
-.zeros div { font: 700 clamp(64px, 10vw, 120px)/1 var(--head); color: var(--accent); text-shadow: 0 0 60px var(--glow); }
-.zeros span { display: block; margin-top: 10px; font: 500 16px var(--body); color: var(--muted); text-shadow: none; }
-.private p { max-width: 560px; margin: 40px auto 0; color: var(--muted); }
+/* draft 10: bigger, wider opening */
+.hero{padding:9vh 0 10vh}
+.hero h1{font-size:clamp(22px,2.7vw,37px)}
+.hero h1>span{margin-top:14px;font-size:clamp(38px,6.4vw,88px)}
+.hero .d{font-size:clamp(20px,2.4vw,32px);margin:32px 0 26px}
+.hero small{font-size:15px}
+.anyjob h2{font-size:clamp(30px,3.9vw,54px)}
+.anyjob p{font-size:19px}
+.brag h2{font-size:clamp(34px,4.6vw,62px)}
 
-/* ---------- Guides (rows like the FAQ, no cards) ---------- */
-.guides { padding: 140px 0 0; }
-.guides .wrap { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; }
-.guides h2 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.08; }
-.guides .wrap > div > p { color: var(--muted); margin: 16px 0 0; max-width: 34ch; }
-.guide { display: flex; align-items: center; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-.guide:first-child { border-top: 1px solid var(--line); }
-.guide b { display: block; font: 600 19px var(--head); }
-.guide small { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; }
-.guide i { margin-left: auto; color: var(--accent); font-style: normal; font-size: 22px; transition: translate .2s; }
-.guide:hover b { color: var(--accent); }
-.guide:hover i { translate: 4px 0; }
+nav b,footer b{display:flex;align-items:center;gap:11px;white-space:nowrap}
+nav b{font-size:22px;letter-spacing:-.045em}footer b{letter-spacing:-.045em}
+nav b i,footer b i{margin-left:-5px}
+nav b svg,footer b svg{flex:none}
+nav .btn{white-space:nowrap}
+.hand{transform-origin:64px 64px}.ping,.found{transform-box:fill-box;transform-origin:center}.ping{opacity:0}
+.radar .hand{animation:turn 2.4s .2s cubic-bezier(.45,0,.2,1) both}
+.radar .found{animation:found .7s 2.35s ease-out both}
+.radar .ping{animation:ping 3.4s 2.45s ease-out infinite}
+@keyframes turn{from{transform:rotate(-360deg)}to{transform:rotate(0)}}
+@keyframes found{0%{opacity:.15;transform:scale(.5)}60%{opacity:1;transform:scale(1.28)}100%{opacity:1;transform:scale(1)}}
+@keyframes ping{0%{transform:scale(.8);opacity:1}38%,100%{transform:scale(2.6);opacity:0}}
+@media(max-width:820px){nav b{font-size:19px;gap:9px}nav b svg{width:32px;height:32px}nav .btn{padding:8px 12px;font-size:13px}}
 
-/* ---------- FAQ ---------- */
-.faq { padding: 140px 0 0; }
-.faq .wrap { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; }
-details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; font: 600 18px var(--head); }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--accent); font-size: 24px; line-height: 1; transition: rotate .2s; }
-details[open] summary::after { rotate: 45deg; }
-details p { margin: 12px 0 0; color: var(--muted); }
-.support { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }
-.support p { margin: 0; color: var(--muted); max-width: 34ch; }
-.support__row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-.support__mail { color: var(--accent); font-weight: 600; word-break: break-all; }
-.support__copy { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--accent); background: none; color: var(--accent); font: 600 13px var(--body); cursor: pointer; }
-.support__copy:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+/* motion: base state is the finished page; classes are only added by the script */
+.old{text-decoration:none;background:linear-gradient(var(--faint),var(--faint)) no-repeat 0 56%/100% 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .7s ease-in}
+.think{display:inline-block;transition:opacity .45s .95s,transform .45s .95s}
+.js .kw:not(.on) .old{background-size:0 3px}
+.js .kw:not(.on) .think{opacity:0;transform:translateY(8px);transition:none}
+.mk{transition:background-size .8s cubic-bezier(.3,.7,.2,1) .25s}
+.js .mk:not(.on){background-size:0 100%}
+.path p{transition:color .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.path p.g{transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s}
+.path p:nth-of-type(2){transition-delay:.35s}.path p:nth-of-type(3){transition-delay:.7s}
+.js .path:not(.on) p{color:#c3d0cb;transform:translateX(-28px)}
+.js .path:not(.on) p.g{color:transparent;filter:grayscale(1) opacity(.3)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.radar *{animation:none!important}}
 
-/* ---------- Final ---------- */
-.final { position: relative; padding: 170px 0 150px; text-align: center; overflow: hidden; }
-.final::before { content: ""; position: absolute; left: 50%; bottom: -380px; width: 900px; height: 700px; translate: -50% 0; background: radial-gradient(closest-side, var(--glow), transparent); }
-.final h2 { position: relative; font-size: clamp(40px, 6.4vw, 76px); }
-.final p { position: relative; color: var(--muted); margin: 18px 0 34px; }
-.final .btn { position: relative; }
-.final small { position: relative; display: block; margin-top: 18px; color: var(--faint); }
-.final small a { color: var(--muted); }
-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--faint); font-size: 13.5px; }
-footer .wrap { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-footer p { flex-basis: 100%; margin: 6px 0 0; }
+/* draft 13 motion */
 
-/* Reveal on scroll */
-.rv { opacity: 0; translate: 0 30px; transition: opacity .8s, translate .8s cubic-bezier(.2,.7,.2,1); }
-.rv.in { opacity: 1; translate: 0 0; }
+.js .hero h1,.js .hero h1>span,.js .hero .d,.js .hero .btn,.js .hero small{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.js .hero h1>span{animation-delay:.25s}.js .hero .d{animation-delay:.6s}.js .hero .btn{animation-delay:.8s}.js .hero small{animation-delay:.95s}
+.js .hero h1 .hl{animation:sweep 1s 1.15s both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.js .g,.js .plans .best .p{background-image:linear-gradient(100deg,#057642 0%,#0a66c2 34%,#0b8f8a 62%,#057642 100%);background-size:240px 100%;background-size:220% 100%;animation:flowc 7s linear infinite}
+@keyframes flowc{from{background-position:0 0}to{background-position:-183.33% 0}}
+.js .hero h1>span.g{animation:rise .8s .25s cubic-bezier(.2,.8,.2,1) both,flowc 7s linear infinite}
+.js .btn{background-image:linear-gradient(100deg,#057642,#0a66c2,#057642);background-size:200% 100%;transition:background-position .6s,transform .2s,box-shadow .2s}
+.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 10px 22px rgba(5,90,100,.28)}
+.js .rv{opacity:0;transform:translate(var(--x,0),var(--y,30px))}
+.js .rv.in{opacity:1;transform:none;transition:opacity .7s var(--d,0s),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.plans .p{font-variant-numeric:tabular-nums}
 
-@media (max-width: 860px) {
-  .nav nav a:not(.btn):not([href="#guides"]) { display: none; }
-  .nav nav { gap: 16px; }
-  .how__steps { grid-template-columns: 1fr; gap: 28px; }
-  .hero { padding-top: 120px; }
-  .float { height: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 44px; }
-  .piece.f1, .piece.f3, .piece.f6 { display: none; }
-  .float .piece { position: relative; inset: auto; translate: none; animation: none; }
-  .chips { flex-wrap: wrap; justify-content: center; }
-  .track { grid-template-columns: 1fr; gap: 28px; padding-left: 34px; }
-  .track::before, .track::after { left: 6px; top: 0; bottom: 0; width: 2px; height: auto; }
-  .track::before { background: linear-gradient(var(--accent), var(--red)); }
-  .track::after { width: 2px; height: var(--fill, 0%); background: linear-gradient(var(--accent), var(--red)); transition-property: height; }
-  .stop time { height: auto; }
-  .stop .dot { position: absolute; left: -34px; top: 6px; margin: 0; }
-  .stop--you .dot { left: -38px; top: 2px; margin: 0; }
-  .chapter .wrap, .faq .wrap, .guides .wrap { grid-template-columns: 1fr; gap: 40px; }
-  .chapter:nth-of-type(even) .text { order: 0; }
-  .num { font-size: 72px; }
-  .stage { min-height: 0; }
-  .job { min-width: 0; }
-  .toast { width: auto; }
-  .screen .play { width: 60px; height: 60px; }
-  .screen .play svg { width: 26px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .rv { opacity: 1; translate: none; }
-  .hero__radar::after { rotate: 215deg; }
-}
-.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; }
-.skip:focus { top: 12px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (max-width: 480px) { .nav .btn { white-space: nowrap; padding: 9px 14px; font-size: 14px; } .nav .wrap { gap: 12px; } .brand { font-size: 18px; } }
-
-/* ---------- hero demo and section order ---------- */
-#features .chips { flex-wrap: wrap; }
-.hero2 { text-align: left; padding: 104px 0 40px; }
-.hero2 .wrap { display: grid; grid-template-columns: 1fr 1.08fr; gap: 48px; align-items: center; }
-.hero2 h1 { font-size: clamp(40px, 5vw, 66px); margin: 0; max-width: 12ch; }
-.hero2__one { margin: 22px 0 0; font-size: 19px; color: var(--muted); max-width: 40ch; }
-.hero2 .hero__cta { justify-content: flex-start; margin-top: 28px; gap: 22px; }
-.demo { background: var(--bg-2); border: 1px solid var(--ui-line); border-radius: 20px; padding: 14px; min-width: 0; }
-.demo__switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 999px; background: var(--ui); border: 1px solid var(--line); }
-.demo__switch button { min-height: 44px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 700 14px var(--body); cursor: pointer; }
-.demo__switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-.demo__bar { margin-top: 12px; display: grid; gap: 8px; font-size: 12.5px; }
-.demo__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.demo__row b { color: var(--fg); min-width: 52px; }
-.seg { display: flex; flex-wrap: wrap; border: 1px solid var(--ui-line); border-radius: 9px; overflow: hidden; background: var(--ui); }
-.seg i { font-style: normal; padding: 5px 8px; color: var(--muted); }
-.seg i.on, .pill.on { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
-.pill { padding: 5px 10px; border: 1px solid var(--ui-line); border-radius: 999px; color: var(--muted); background: var(--ui); }
-.demo__list { list-style: none; margin: 12px 0 0; padding: 0; height: 292px; overflow: hidden; }
-.demo__list .piece { position: relative; animation: none; min-width: 0; height: 54px; margin-bottom: 6px; padding-block: 0; overflow: hidden; box-shadow: none; transition: height .45s, margin .45s, opacity .3s, border-width .45s; }
-.demo[data-state="after"] .noise { height: 0; margin-bottom: 0; opacity: 0; border-width: 0; visibility: hidden; }
-.demo[data-state="before"] .demo__bar { display: none; }
-.demo__list b, .demo__list small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.demo__list .piece > div { min-width: 0; }
-.demo[data-state="before"] .demo__list { height: 374px; }
-.demo[data-state="before"] .tag-new { visibility: hidden; }
-.demo[data-state="before"] .demo__list { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
-.demo__gone { padding: 9px; text-align: center; font-size: 13px; color: var(--muted); border: 1px dashed var(--ui-line); border-radius: 12px; }
-.demo__radar { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 12px; font-size: 13px; color: var(--muted); background: var(--ui); border: 1px solid var(--ui-line); border-radius: 12px; }
-.demo__radar b { color: var(--fg); }
-.demo__list .demo__radar b { display: inline; white-space: normal; }
-.demo__radar i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-.demo[data-state="before"] .demo__gone, .demo[data-state="before"] .demo__radar { display: none; }
-.demo__note { margin: 6px 0 0; font-size: 12.5px; color: var(--faint); text-align: right; }
-.about { padding: 28px 0; border-block: 1px solid var(--line); }
-.about .wrap { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: start; }
-.about h2 { margin-top: 8px !important; }
-.about .lead { margin: 0; color: var(--muted); max-width: 68ch; }
-#features .chapter:first-of-type { padding-top: 80px; }
-.how { padding-top: 120px; }
-.how h2 { font-size: clamp(26px, 3vw, 34px); }
-.how__steps { margin-top: 24px; }
-.how__steps li { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-content: start; }
-.how__steps b { grid-row: span 2; }
-.how__steps h3 { margin-top: 0; font-size: 17px; }
-.how__steps p { font-size: 14.5px; }
-.race { padding-top: 100px; }
-@media (max-width: 860px) {
-  .hero2 { padding-top: 96px; }
-  .hero2 .wrap, .about .wrap { grid-template-columns: 1fr; gap: 28px; }
-  .demo__list { height: 320px; }
-  .demo[data-state="before"] .demo__list { height: 480px; }
-  .seg i { flex: 1 1 auto; text-align: center; }
-}
+.also>h2{margin-bottom:10px}
+.also .lead{max-width:60ch;margin-bottom:34px;font-size:19px}
+.also .two{gap:30px 60px;margin-bottom:12px}
+.also .two h3{font-size:20px;margin-bottom:6px}
+.also .two p{max-width:46ch;margin-bottom:0}
+.also .old-search{max-width:none;margin:22px 0 22px}
+.maker-free{margin-top:56px}
+@media(max-width:820px){.also .two{gap:24px}}
 </style>
-<noscript><style>.rv { opacity: 1; translate: none; } .track::after { width: 100%; }</style></noscript>
-<!-- Google tag (gtag.js); what the site counts is in analytics.js -->
+<style>
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:20;background:#fff;padding:8px 12px}
+.acts small{display:block;margin-top:10px;color:var(--soft);font-size:14px}
+</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4STR109LDN"></script>
 <script defer src="analytics.js"></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": "EarlyApply: LinkedIn Job Alerts in Minutes – Be One of the First to Apply (Free)",
-    "description": "A one-minute walkthrough of EarlyApply, a free Chrome and Edge extension that shows LinkedIn jobs minutes after they are posted.",
-    "thumbnailUrl": "https://earlyapplyai.com/img/video-thumb.webp",
-    "uploadDate": "2026-10-20T00:00:00+00:00",
-    "contentUrl": "https://youtu.be/ML56Fx-zRr8",
-    "embedUrl": "https://www.youtube.com/embed/ML56Fx-zRr8"
-  }
-  </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tilee" x1=".15" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#0f7a52" stop-opacity="1"/><stop offset="0.52" stop-color="#07442f" stop-opacity="1"/><stop offset="1" stop-color="#021a12" stop-opacity="1"/></linearGradient><linearGradient id="neone" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="100" y2="110"><stop offset="0" stop-color="#a6ffd9" stop-opacity="1"/><stop offset="1" stop-color="#3fe0d0" stop-opacity="1"/></linearGradient><radialGradient id="aurae"><stop offset="0.4" stop-color="#22c98a" stop-opacity="0.2"/><stop offset="1" stop-color="#22c98a" stop-opacity="0"/></radialGradient><radialGradient id="dishe"><stop offset="0" stop-color="#22c98a" stop-opacity="0.12"/><stop offset="0.8" stop-color="#22c98a" stop-opacity="0.04"/><stop offset="1" stop-color="#22c98a" stop-opacity="0.32"/></radialGradient><linearGradient id="rime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ffe9" stop-opacity="0.6"/><stop offset="0.5" stop-color="#c9ffe9" stop-opacity="0.08"/><stop offset="1" stop-color="#c9ffe9" stop-opacity="0.3"/></linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.11"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="blip" cx=".36" cy=".33" r=".72"><stop offset="0" stop-color="#fffbe6" stop-opacity="1"/><stop offset="0.42" stop-color="#ffd861" stop-opacity="1"/><stop offset="1" stop-color="#f59f0b" stop-opacity="1"/></radialGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffd861" stop-opacity="0.85"/><stop offset="0.45" stop-color="#ffcf5c" stop-opacity="0.35"/><stop offset="1" stop-color="#ffcf5c" stop-opacity="0"/></radialGradient><filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter></defs></svg>
+<div class="glow"></div>
 <a class="skip" href="#main">Skip to content</a>
+<header><nav class="w" aria-label="Main"><b><svg class="radar" width="40" height="40" viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="29" fill="url(#tilee)"/><circle cx="64" cy="64" r="58" fill="url(#aurae)"/><circle cx="64" cy="64" r="45" fill="url(#dishe)"/><path d="M64.0 14.5L64.0 7.0" stroke="#a6ffd9" stroke-opacity="1" stroke-width="1.9" stroke-linecap="round"/><path d="M69.17 14.77L69.54 11.29" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M74.29 15.58L75.02 12.16" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M79.3 16.92L80.38 13.59" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M84.13 18.78L85.56 15.58" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M88.75 21.13L91.5 16.37" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M93.1 23.95L95.15 21.12" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M97.12 27.21L99.46 24.61" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M100.79 30.88L103.39 28.54" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M104.05 34.9L106.88 32.85" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M106.87 39.25L111.63 36.5" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M109.22 43.87L112.42 42.44" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M111.08 48.7L114.41 47.62" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M112.42 53.71L115.84 52.98" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M113.23 58.83L116.71 58.46" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M113.5 64.0L121.0 64.0" stroke="#a6ffd9" stroke-opacity="1" stroke-width="1.9" stroke-linecap="round"/><path d="M113.23 69.17L116.71 69.54" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M112.42 74.29L115.84 75.02" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M111.08 79.3L114.41 80.38" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M109.22 84.13L112.42 85.56" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M106.87 88.75L111.63 91.5" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M104.05 93.1L106.88 95.15" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M100.79 97.12L103.39 99.46" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M97.12 100.79L99.46 103.39" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M93.1 104.05L95.15 106.88" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M88.75 106.87L91.5 111.63" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M84.13 109.22L85.56 112.42" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M79.3 111.08L80.38 114.41" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M74.29 112.42L75.02 115.84" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M69.17 113.23L69.54 116.71" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M64.0 113.5L64.0 121.0" stroke="#a6ffd9" stroke-opacity="1" stroke-width="1.9" stroke-linecap="round"/><path d="M58.83 113.23L58.46 116.71" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M53.71 112.42L52.98 115.84" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M48.7 111.08L47.62 114.41" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M43.87 109.22L42.44 112.42" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M39.25 106.87L36.5 111.63" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M34.9 104.05L32.85 106.88" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M30.88 100.79L28.54 103.39" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M27.21 97.12L24.61 99.46" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M23.95 93.1L21.12 95.15" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M21.13 88.75L16.37 91.5" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M18.78 84.13L15.58 85.56" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M16.92 79.3L13.59 80.38" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M15.58 74.29L12.16 75.02" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M14.77 69.17L11.29 69.54" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M14.5 64.0L7.0 64.0" stroke="#a6ffd9" stroke-opacity="1" stroke-width="1.9" stroke-linecap="round"/><path d="M14.77 58.83L11.29 58.46" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M15.58 53.71L12.16 52.98" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M16.92 48.7L13.59 47.62" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M18.78 43.87L15.58 42.44" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M21.13 39.25L16.37 36.5" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M23.95 34.9L21.12 32.85" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M27.21 30.88L24.61 28.54" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M30.88 27.21L28.54 24.61" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M34.9 23.95L32.85 21.12" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M39.25 21.13L36.5 16.37" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M43.87 18.78L42.44 15.58" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M48.7 16.92L47.62 13.59" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M53.71 15.58L52.98 12.16" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M58.83 14.77L58.46 11.29" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M19.5 64H108.5M64 19.5V108.5" stroke="#a6ffd9" stroke-opacity=".2" stroke-width="1"/><g class="hand"><path d="M64 64L93.62 32.01A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L91.99 30.57A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L90.09 29.07A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L87.98 27.58A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L85.66 26.16A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L83.16 24.84A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L80.49 23.64A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L77.66 22.6A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L74.7 21.73A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L71.61 21.07A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L68.42 20.62A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L65.14 20.42A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L61.81 20.46A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L58.43 20.76A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L55.05 21.33A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L51.67 22.18A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L48.33 23.31A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L45.06 24.73A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L41.87 26.43A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L38.81 28.41A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L35.9 30.66A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L33.16 33.18A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L30.62 35.95A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L28.32 38.95A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L26.26 42.16A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L24.48 45.57A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><g filter="url(#soft)"><path d="M64 64L95.82 32.18" stroke="#a6ffd9" stroke-width="5.4" stroke-linecap="round"/></g><path d="M64 64L95.82 32.18" stroke="#f4fffa" stroke-width="2.8" stroke-linecap="round"/></g><g filter="url(#soft)"><circle cx="64" cy="64" r="45" fill="none" stroke="url(#neone)" stroke-width="5.5" stroke-opacity="0.95"/></g><circle cx="64" cy="64" r="45" fill="none" stroke="url(#neone)" stroke-width="3.2" stroke-opacity="1"/><circle cx="64" cy="64" r="31" fill="none" stroke="#a6ffd9" stroke-width="1" stroke-opacity="0.34"/><circle cx="64" cy="64" r="18" fill="none" stroke="url(#neone)" stroke-width="1.8" stroke-opacity="0.75"/><circle cx="32.99" cy="75.29" r="2.2" fill="#a6ffd9" fill-opacity=".7"/><circle cx="76.93" cy="80.55" r="1.6" fill="#a6ffd9" fill-opacity=".45"/><g class="found"><circle cx="72.15" cy="33.57" r="11" fill="url(#glow)" fill-opacity=".75"/><circle cx="72.15" cy="33.57" r="6.6" fill="none" stroke="#ffd861" stroke-opacity=".6" stroke-width=".9"/><circle cx="72.15" cy="33.57" r="3.6" fill="url(#blip)"/></g><circle class="ping" cx="72.15" cy="33.57" r="8" fill="none" stroke="#ffd861" stroke-width="1.1"/><circle cx="64" cy="64" r="8.2" fill="#a6ffd9" fill-opacity=".3"/><circle cx="64" cy="64" r="4.6" fill="#f4fffa"/><path d="M29 1H99C116 1 127 12 127 29V37C96 53 32 53 1 37V29C1 12 12 1 29 1Z" fill="url(#gloss)"/><rect x=".8" y=".8" width="126.4" height="126.4" rx="28.4" fill="none" stroke="url(#rime)" stroke-width="1.6"/></svg>EarlyApply <i>AI</i></b><a href="#how">How it works</a><a href="pricing.html">Pricing</a><a href="support.html">Support</a><a class="btn" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add to Chrome</a></nav></header>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="logo.png" alt="" width="30" height="30">EarlyApply</a>
-    <nav aria-label="Main">
-      <a href="#race">Why early</a>
-      <a href="#features">Features</a>
-      <a href="#guides">Guides</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn btn--go" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add to Chrome</a>
-    </nav>
-  </div>
+<header class="hero w">
+  <h1>The recruiter wants certain skills and experience.<span class="g">Does your <span class="hl">one-for-all</span> resume show them?</span></h1>
+  <p class="d">Open any job. <span class="g">Our AI reads it and gets you ready for it.</span></p>
+  <a class="btn" href="#how">See how</a>
+  <small>The AI is launching soon. Free to start: 2 resumes and 20 job scores for 21 days.</small>
 </header>
 
-<main id="main">
-  <section class="hero hero2">
-    <div class="wrap">
-      <div class="hero2__text">
-      <h1>Be an <em>early applicant</em> on LinkedIn.</h1>
-      <p class="hero2__one">See LinkedIn jobs minutes after they&#8217;re posted, and get an alert when a new one appears.</p>
-      <div class="hero__cta">
-        <a class="btn btn--go" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add to Chrome, it's free</a>
-        <a class="link-play" href="#video"><i>▶</i>Watch the 1-min video</a>
-      </div>
-      <p class="hero__small">No account · No sign-up · No data collected<span data-edge-alt> · Also on <a href="https://microsoftedge.microsoft.com/addons/detail/hnjfgommfnihplmlicjdfkheokdmnnep">Microsoft Edge</a></span></p>
-      </div>
-      <div class="demo" data-demo data-state="after">
-        <div class="demo__switch" role="group" aria-label="Compare the job list">
-          <button type="button" data-set="before" aria-pressed="false">Without EarlyApply</button>
-          <button type="button" data-set="after" aria-pressed="true">With EarlyApply</button>
-        </div>
-        <div class="demo__bar" aria-hidden="true"><div class="demo__row"><b>Posted:</b><span class="seg"><i class="on">15m</i><i class="">30m</i><i class="">1h</i><i class="">3h</i><i class="">6h</i><i class="">12h</i></span><span class="pill">Easy Apply ▾</span><span class="pill on">★ Newest jobs</span></div><div class="demo__row"><b>Hide:</b><span class="seg"><i class="on">Promoted</i><i class="on">Reposted</i><i class="on">Viewed</i><i class="on">Applied</i><i class="on">Agencies</i><i class="on">Blocklist ▾</i></span></div></div>
-        <ul class="demo__list" aria-label="Example job list"><li class="piece job noise"><span class="logo" style="background:#5e6b78">V</span><div><b>Sales Associate</b><small>Vandelay</small></div><span class="label">Promoted</span></li><li class="piece job "><span class="logo" style="background:#0a7a4a">I</span><div><b>Business Development Rep</b><small>Initech &middot; <em>just now</em></small></div><span class="tag-new">NEW</span></li><li class="piece job noise"><span class="logo" style="background:#5e6b78">T</span><div><b>Account Manager</b><small>Tyrell</small></div><span class="label">Reposted</span></li><li class="piece job noise"><span class="logo" style="background:#5e6b78">U</span><div><b>Sales Consultant</b><small>Umbrella</small></div><span class="label">Viewed</span></li><li class="piece job noise"><span class="logo" style="background:#5e6b78">H</span><div><b>Territory Manager</b><small>Hooli</small></div><span class="label">Applied</span></li><li class="piece job "><span class="logo" style="background:#0a66c2">A</span><div><b>Sales Executive</b><small>Acme Pharma &middot; <em>2 min ago</em></small></div><span class="tag-new">NEW</span></li><li class="piece job noise"><span class="logo" style="background:#5e6b78">R</span><div><b>Field Sales Officer</b><small>Robert Staffing</small></div><span class="label">Agency</span></li><li class="piece job "><span class="logo" style="background:#7b3fa0">G</span><div><b>Inside Sales Rep</b><small>Globex &middot; <em>3 min ago</em></small></div><span class="tag-new">NEW</span></li><li class="demo__gone">5 of 8 jobs hidden &middot; Show them</li><li class="demo__radar"><i></i><span><b>Job Radar is watching</b> &ldquo;sales&rdquo; &middot; next check in 3 min</span></li></ul>
-        <p class="demo__note">Demo with made-up jobs.</p>
-      </div>
-    </div>
-  </section>
+<main class="w" id="main">
+<section class="anyjob">
+  <p>Every job asks for something different.</p>
+  <h2>Any job, any site.<br><span class="g">Open it or paste it. We read it for you.</span></h2>
+</section>
 
-  <section class="about">
-    <div class="wrap">
-      <div><span class="kicker">Free Chrome and Edge extension for LinkedIn Jobs</span><h2 class="hero__sub" style="font-size:20px;font-weight:600;margin:0 0 12px">LinkedIn job alerts and jobs posted in the last hour.</h2></div>
-      <p class="lead">EarlyApply shows you LinkedIn jobs minutes after they're posted, hides the noise, and alerts you the moment a new one appears. You still apply yourself. EarlyApply is a browser extension, not a job board: it works on LinkedIn's own job pages and has no job listings of its own.</p>
-    </div>
-  </section>
+<section class="brag">
+  <h2>Nothing made up.<br><span class="g">Nothing you can’t defend.</span></h2>
+  <p>AI that thinks before it answers.</p>
+</section>
 
-  <div id="features">
-    <section class="chapter">
-      <div class="wrap">
-        <div class="text rv">
-          <h2>See the freshest jobs first.</h2>
-          <p>One click filters your search to jobs posted in the last 15 minutes, 30 minutes or a few hours, newest on top.</p>
-          <ul>
-            <li>Time filters LinkedIn doesn't offer, right on the page</li>
-            <li>Old jobs that sneak in are hidden for you</li>
-            <li>Works on LinkedIn's job search, including the new AI-powered search</li>
-            <li>★ Newest jobs: the AI search has no date sort, so one click lists your search newest first</li>
-          </ul>
-          <p><a href="linkedin-jobs-posted-last-hour.html" style="text-decoration:underline;text-underline-offset:3px">See how to find LinkedIn jobs posted in the last hour →</a></p>
-          <p><a href="linkedin-new-job-search-sort-by-most-recent.html" style="text-decoration:underline;text-underline-offset:3px">LinkedIn's new search can't sort by date: see your jobs newest first →</a></p>
-        </div>
-        <div class="stage rv" aria-hidden="true">
-          <div class="stack">
-            <div class="piece chips"><b>Posted</b><span class="chip on">✓ 15m</span><span class="chip">30m</span><span class="chip">1h</span><span class="chip">3h</span><span class="chip">6h</span><span class="chip">12h</span><span class="chip">Easy Apply ▾</span><span class="chip on">★ Newest jobs</span></div>
-            <div class="piece job"><span class="logo" style="background:#0a7a4a">I</span><div><b>Business Development Rep</b><small>Initech · <em>just now</em></small></div><span class="tag-new">NEW</span></div>
-            <div class="piece job"><span class="logo" style="background:#0a66c2">A</span><div><b>Sales Executive</b><small>Acme Pharma · <em>2 min ago</em></small></div></div>
-            <div class="piece job"><span class="logo" style="background:#7b3fa0">G</span><div><b>Inside Sales Rep</b><small>Globex · <em>11 min ago</em></small></div></div>
-            <div class="piece job age-old"><span class="logo" style="background:#5e6b78">T</span><div><b>Account Manager</b><small>Tyrell · 3 weeks ago</small></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<span id="features"></span>
+<section id="how">
+  <p class="asks">What the recruiter asks while reading your resume:</p>
+  <div class="q"><div><h2>“Do they have the skills I asked for?”</h2><p class="why">You apply without knowing.</p></div><div><p class="feat kw"><span class="old">Keyword matching.</span><br><span class="think">AI thinks it through.</span></p><p class="line">It reads the whole job and your experience before it scores you.</p><ul class="pts"><li><b>Must-haves decide the score.</b></li><li><b>“You may have this”</b> is kept apart from a real gap.</li><li><b>It tells you why.</b></li></ul></div></div>
+  <div class="q"><div><h2>“Where did they use them?”</h2><p class="why">You did the work, but it is not written.</p></div><div><p class="feat">It asks <span class="hl mk">before</span> it adds.</p><p class="line">Deep Check finds weak lines and gaps, then asks about your real work.</p><ul class="pts"><li><b>One-tap or one-line answers.</b></li><li><b>No guessing.</b></li><li><b>Nothing added</b> unless you confirm it.</li></ul></div></div>
+  <div class="q"><div><h2>“Was this written for my job, or sent to everyone?”</h2><p class="why">You send everyone the same thing.</p></div><div><p class="feat">Written for <span class="g">this one job.</span></p><p class="line">Our AI reasons through the job and your experience before it writes a line.</p><ul class="pts"><li><b>One page.</b></li><li><b>Edit any line,</b> free.</li><li><b>ATS-ready PDF.</b></li></ul></div></div>
+  <div class="q"><div><h2>“Can they back this up in the interview?”</h2><p class="why">One line you cannot explain can cost you.</p></div><div><p class="huge g">Every fact is yours.</p><p class="line">Your resume sounds stronger, and every line is still your own work.</p><ul class="pts"><li><b>Weak lines get sharper:</b> “Was responsible for” turns into what you did.</li><li><b>No AI buzzwords:</b> words like “spearheaded” and “synergy” become plain ones.</li><li><b>No inventing:</b> no made-up skills or numbers. Titles and dates stay.</li></ul></div></div>
+</section>
 
-    <section class="chapter">
-      <div class="wrap">
-        <div class="text rv">
-          <h2>Get an alert within minutes of a new job.</h2>
-          <p>Turn on Job Radar for any search and get back to work. It checks every few minutes and tells you when something new appears.</p>
-          <ul>
-            <li>Desktop alert and a soft chime, even in other apps</li>
-            <li>The toolbar icon shows how many new jobs</li>
-            <li>Remembers your search, even after Chrome restarts</li>
-          </ul>
-          <p><a href="linkedin-instant-job-alerts.html" style="text-decoration:underline;text-underline-offset:3px">Set up instant LinkedIn job alerts →</a></p>
-        </div>
-        <div class="stage rv" aria-hidden="true">
-          <div class="stack">
-            <div class="piece watching"><span class="pulse"></span>Job Radar is watching “sales” · next check in 2 min</div>
-            <div class="piece toast" style="width:auto"><span class="from">● Google Chrome · EarlyApply</span><b>Jackpot! 🎯 2 fresh “sales” jobs</b>Sales Executive · Acme Pharma<br>Inside Sales Rep · Globex<br><small>2 min ago · apply now · 5 today</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter">
-      <div class="wrap">
-        <div class="text rv">
-          <h2>Hide everything you'd skip anyway.</h2>
-          <p>Promoted posts, reposts, jobs you already viewed or applied to, staffing agencies, companies you never want to see again, and titles like "Senior" when you're entry-level. Easy Apply jobs: show only them, or hide them.</p>
-          <ul>
-            <li>One click "Hide company" on any job, and it stays hidden in every search</li>
-            <li>Block job titles by word, like "Senior" or "Intern", for good</li>
-            <li>"3 hidden · show" lets you peek at what was filtered</li>
-          </ul>
-          <p><a href="hide-promoted-reposted-jobs-linkedin.html" style="text-decoration:underline;text-underline-offset:3px">Hide promoted and reposted jobs on LinkedIn →</a></p>
-        </div>
-        <div class="stage rv" aria-hidden="true">
-          <div class="stack" data-hide>
-            <div class="piece chips" style="flex-wrap:wrap;gap:4px;padding:12px 10px;font-size:12px"><b>Hide</b><span class="chip">Promoted</span><span class="chip on">Reposted</span><span class="chip">Viewed</span><span class="chip">Applied</span><span class="chip on">Agencies</span><span class="chip">Blocklist ▾</span></div>
-            <div class="piece job"><span class="logo" style="background:#0a66c2">A</span><div><b>Sales Executive</b><small>Acme Pharma · <em>2 min ago</em></small></div></div>
-            <div class="piece job gone" data-step="company"><span class="logo" style="background:#5e6b78">R</span><div><b>Account Manager</b><small>Robert Staffing</small></div><span class="hide-btn">Hide company</span></div>
-            <div class="piece job gone" data-step="promoted"><span class="logo" style="background:#5e6b78">V</span><div><b>Sales Associate</b><small>Vandelay</small></div><span class="label">Promoted</span></div>
-            <div class="piece job"><span class="logo" style="background:#7b3fa0">G</span><div><b>Inside Sales Rep</b><small>Globex · <em>3 min ago</em></small></div></div>
-            <div class="piece job gone" data-step="role"><span class="logo" style="background:#5e6b78">H</span><div><b>Senior Sales Lead</b><small>Hooli</small></div><span class="label">Senior</span></div>
-            <div class="forever"><span class="forever__label">Hidden for good:</span><span class="fv-chip" data-chip="company">Robert Staffing</span><span class="fv-chip" data-chip="role">title: Senior</span></div>
-            <span class="hidden-count"><b>3 hidden</b> · show</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter">
-      <div class="wrap">
-        <div class="text rv">
-          <h2>Stop typing the same answers again.</h2>
-          <p>"Tell us about yourself." "Do you need visa sponsorship?" "What salary do you expect?" Every Easy Apply form asks the same awkward questions, and writing them out again and again is exhausting. Write each answer once, then copy it in one click, right beside the form.</p>
-          <ul>
-            <li>Shows the answers that fit each question</li>
-            <li>A daily goal and a streak to keep you going</li>
-            <li>You stay in control: it never fills or submits forms</li>
-          </ul>
-          <p><a href="linkedin-easy-apply-questions.html" style="text-decoration:underline;text-underline-offset:3px">Answer LinkedIn Easy Apply questions faster →</a></p>
-        </div>
-        <div class="stage rv" aria-hidden="true">
-          <div class="stack">
-            <div class="piece qa"><small>★ matches: Tell us about yourself</small><div>Sales exec, 4 yrs in pharma…<span class="copy">Copy</span></div></div>
-            <div class="piece qa"><small>★ matches: Will you now or in the future require visa sponsorship?</small><div>No<span class="copy">Copy</span></div></div>
-            <div class="piece goal"><b>6 of 10 applied today</b> · 3-day streak 🔥<div class="bar"><i></i></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="next">
+  <h2>And on the next job.</h2>
+  <div class="two">
+    <div><p class="why">Tired of explaining the same work again?</p><p class="feat g">Answer once.</p><p class="line">What you confirm is remembered for later jobs.</p><ul class="pts"><li><b>Saved after your resume is built.</b></li><li><b>One memory</b> for all your profiles.</li><li><b>Less to answer</b> next time.</li></ul></div>
+    <div><p class="why">Forgot what you sent them?</p><p class="feat g">Know what you sent.</p><p class="line">Every job you save keeps its resume.</p><ul class="pts"><li><b>Your scored jobs</b> in one list.</li><li><b>Mark where you applied.</b></li><li><b>Open the resume</b> you sent.</li></ul></div>
   </div>
+</section>
 
-  <section class="how" id="how">
-    <div class="wrap">
-      <span class="kicker rv">How it works</span>
-      <h2 class="rv">Three steps. Under a minute.</h2>
-      <ol class="how__steps">
-        <li class="rv"><b>1</b><h3>Add it to your browser</h3><p>Free from the Chrome or Edge store. No account.</p></li>
-        <li class="rv"><b>2</b><h3>Open LinkedIn Jobs</h3><p>A small filter bar appears above your search results.</p></li>
-        <li class="rv"><b>3</b><h3>Pick a time, or click "Alert me"</h3><p>See only the newest jobs, or let Job Radar tell you when one is posted.</p></li>
-      </ol>
-    </div>
-  </section>
+<section class="path">
+  <h2>Your gateway to being the right candidate.</h2>
+  <p>Find it early.</p>
+  <p class="g">Know where you stand.</p>
+  <p>Apply as the right candidate.</p>
+</section>
 
-  <section class="race" id="race">
-    <div class="wrap">
-      <div class="race__head rv">
-        <span class="kicker">Why early matters</span>
-        <h2>Every job is a race. The first hour decides it.</h2>
-        <p>Recruiters read the first applications first. A day later there are a thousand in front of yours.</p>
-      </div>
-      <div class="track" data-track>
-        <div class="stop rv"><time>0 min</time><i class="dot"></i><h3>A job is posted</h3><p>Nobody has seen it yet.</p><span class="count">0 applicants</span></div>
-        <div class="stop rv"><time>≈5 min</time><i class="dot"></i><h3>Job Radar spots it</h3><p>A desktop alert, even while you work in another app.</p><span class="count">0 applicants</span></div>
-        <div class="stop stop--you rv"><time>10 min</time><i class="dot"></i><h3>You apply</h3><p>Your profile is at the top of the pile.</p><span class="count">You’re early</span></div>
-        <div class="stop rv"><time>1 hour</time><i class="dot"></i><h3>Everyone else finds it</h3><p>LinkedIn starts showing it to more people.</p><span class="count">200</span></div>
-        <div class="stop stop--late rv"><time>1 day</time><i class="dot"></i><h3>Too late</h3><p>The recruiter stopped reading long ago.</p><span class="count">1,200</span></div>
-      </div>
-      <p class="race__note rv">Example timeline. Real numbers vary by job.</p>
-    </div>
-  </section>
+<section class="pay" id="pay">
+  <h2>Pay once. <span class="g">No subscription.</span></h2>
+  <p>Prices in US dollars. Tax is shown at checkout.</p>
+  <div class="plans">
+    <div><h3>Free</h3><span class="p">$0</span><b>2 resumes</b><small>20 job scores, use in 21 days</small></div>
+    <div><h3>Starter</h3><span class="p">$15</span><b>15 resumes</b><small>150 job scores, use in 3 months</small></div>
+    <div><h3>Job Hunt</h3><span class="p">$39</span><b>45 resumes</b><small>450 job scores, use in 6 months</small></div>
+    <div class="best"><h3><span class="hl mk">Save 51%</span></h3><span class="p">$49</span><b>Career Sprint: 100 resumes</b><small>1,000 job scores, use in 12 months</small></div>
+  </div>
+  <a class="btn" href="pricing.html">Launching soon</a>
+  <p class="soon">Coming soon: <b>Job Buddy</b>, a small helper on LinkedIn job pages, and <b>form autofill</b>.</p>
+</section>
 
-  <section class="video" id="video">
-    <div class="wrap">
-      <h2 class="rv">See it in one minute.</h2>
-      <p class="rv">From search to alert to applying, start to finish.</p>
-      <div class="screen rv" data-video="ML56Fx-zRr8">
-        <a href="https://youtu.be/ML56Fx-zRr8" target="_blank" rel="noopener" aria-label="Play the EarlyApply video (1 minute)">
-          <img src="img/video-thumb.webp" width="1280" height="720" alt="Applying late? Apply early. EarlyApply, free for Chrome and Edge" loading="lazy">
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-        </a>
-      </div>
-    </div>
-  </section>
+<section class="also" id="free">
+  <h2>Free LinkedIn job alerts and filters</h2>
+  <p class="lead">Be an early applicant on LinkedIn. A free Chrome and Edge extension, with no sign-up.</p>
+  <div class="two"><div><h3>Fresh jobs first.</h3><p>See <a href="linkedin-jobs-posted-last-hour.html">LinkedIn jobs posted in the last hour</a>, or the last 15 minutes. <a href="linkedin-new-job-search-sort-by-most-recent.html">Sort LinkedIn jobs by most recent</a>.</p></div><div><h3>Alerts within minutes.</h3><p><a href="linkedin-instant-job-alerts.html">LinkedIn job alerts</a> that check your search every few minutes, while the jobs tab is open.</p></div><div><h3>Less noise.</h3><p><a href="hide-promoted-reposted-jobs-linkedin.html">Hide promoted jobs</a>, <a href="filter-out-reposted-jobs-linkedin.html">reposted jobs</a> and <a href="hide-applied-jobs-linkedin.html">applied jobs</a>, plus staffing agencies and companies you block.</p></div><div><h3>Type it once.</h3><p><a href="linkedin-easy-apply-questions.html">Save your Easy Apply answers</a> and copy them in. It never fills or submits a form.</p></div></div>
+  <p class="old-search">Missing the old search? <a href="linkedin-classic-job-search.html">Get LinkedIn classic job search back</a>.</p>
+  <div class="acts"><a class="btn" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add to Chrome, it's free</a><small data-edge-alt>Also on <a href="https://microsoftedge.microsoft.com/addons/detail/hnjfgommfnihplmlicjdfkheokdmnnep">Microsoft Edge</a></small></div>
+  <div class="maker-free"><h3>Resume maker</h3><p>Sign in with Google, put your work in once and download the PDF. It has a small “Made with EarlyApply” line.</p><b>Launching soon</b></div>
+</section>
 
-  <section class="private">
-    <div class="wrap">
-      <span class="kicker rv">Private by design</span>
-      <h2 class="rv">Your job search stays yours.</h2>
-      <div class="zeros rv">
-        <div>0<span>accounts</span></div>
-        <div>0<span>data collected</span></div>
-        <div>0<span>servers</span></div>
-      </div>
-      <p class="rv">Everything EarlyApply saves stays in your own browser, and it never clicks, fills or applies for you. <a href="privacy.html">Read the privacy policy →</a></p>
-      <p class="rv">When you add EarlyApply, your browser asks for access to www.linkedin.com. This lets it show the filter bar and hide the jobs you choose.</p>
-    </div>
-  </section>
-
-  <section class="guides" id="guides">
-    <div class="wrap">
-      <div class="rv">
-        <span class="kicker">Free guides</span><h2>LinkedIn job search tricks.</h2>
-        <p>Useful even without EarlyApply.</p>
-      </div>
-      <div class="rv">
-        <a class="guide" href="how-to-use-earlyapply.html"><div><b>How to use EarlyApply</b><small>Every feature in short steps, with screenshots.</small></div><i>→</i></a>
-        <a class="guide" href="linkedin-new-job-search-sort-by-most-recent.html"><div><b>Sort LinkedIn jobs by most recent</b><small>The new AI search has no date sort. How to see your search newest first.</small></div><i>→</i></a>
-        <a class="guide" href="linkedin-jobs-posted-last-hour.html"><div><b>See jobs posted in the last hour</b><small>LinkedIn stops at 24 hours. One number in the address fixes it.</small></div><i>→</i></a>
-        <a class="guide" href="hide-promoted-reposted-jobs-linkedin.html"><div><b>Remove promoted jobs</b><small>No setting exists. What actually works.</small></div><i>→</i></a>
-        <a class="guide" href="linkedin-job-search-url-parameters.html"><div><b>LinkedIn URL codes that still work</b><small>We tested them. Some work, several do nothing. Link builder inside.</small></div><i>→</i></a>
-        <a class="guide" href="filter-out-reposted-jobs-linkedin.html"><div><b>Filter out reposted jobs</b><small>No setting exists. How to spot them, and hide them for good.</small></div><i>→</i></a>
-        <a class="guide" href="linkedin-instant-job-alerts.html"><div><b>Get job alerts within minutes</b><small>Why LinkedIn's alerts are slow, and how to be faster.</small></div><i>→</i></a>
-        <a class="guide" href="linkedin-classic-job-search.html"><div><b>Get classic job search back</b><small>The button is gone. The workaround that still shows last-hour jobs.</small></div><i>→</i></a>
-        <a class="guide" href="hide-applied-jobs-linkedin.html"><div><b>Hide applied jobs</b><small>LinkedIn has no filter. Hide them with one click, and see them in the tracker.</small></div><i>→</i></a>
-        <a class="guide" href="how-to-choose-linkedin-job-search-extension.html"><div><b>How to choose a job search extension</b><small>A 7-point checklist. What to check before you install one.</small></div><i>→</i></a>
-        <a class="guide" href="linkedin-easy-apply-questions.html"><div><b>Answer Easy Apply questions faster</b><small>The questions every company asks, and how to stop retyping them.</small></div><i>→</i></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="faq" id="faq">
-    <div class="wrap">
-      <div class="rv">
-        <span class="kicker">FAQ</span><h2>Good questions.</h2>
-        <div class="support">
-          <p>Still stuck, found a bug, or have an idea? Email us, we read every message.</p>
-          <div class="support__row">
-            <a class="support__mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=connect.earlyapply@gmail.com&amp;su=EarlyApply%20support" target="_blank" rel="noopener">connect.earlyapply@gmail.com</a>
-            <button class="support__copy" type="button" data-copy="connect.earlyapply@gmail.com">Copy</button>
-          </div>
-        </div>
-      </div>
-      <div class="rv">
-        <details open><summary>Is EarlyApply really free?</summary><p>Yes. Every feature, including Job Radar, is free. No account, no card.</p></details>
-        <details><summary>Will LinkedIn block my account?</summary><p>EarlyApply filters and sorts your LinkedIn job search. To find job labels and new jobs, it also asks LinkedIn for some job pages and its public job list, from your own browser. Job Radar refreshes your search tab like you would. EarlyApply never applies, clicks or sends messages for you.</p></details>
-        <details><summary>Why does my browser say EarlyApply can “read and change your data on www.linkedin.com”?</summary><p>This is the browser's standard wording. EarlyApply needs this access to read the job cards, add its filter bar and hide the jobs you choose. The warning names only LinkedIn. EarlyApply never applies to jobs for you.</p></details>
-        <details><summary>Does it apply to jobs for me?</summary><p>No, and that's on purpose. You read the job and apply yourself. EarlyApply just gets you there first.</p></details>
-        <details><summary>How fast are the alerts?</summary><p>Job Radar checks your search every 5 minutes (you can choose from 3 minutes to 1 hour) and alerts you when it finds a new job.</p></details>
-        <details><summary>Does it work in Microsoft Edge?</summary><p>Yes, it's on the Edge Add-ons store too, and works on LinkedIn's job search, including its new AI-powered search.</p></details>
-        <details><summary>Does it work on my phone or the LinkedIn app?</summary><p>No. EarlyApply is a browser extension for Chrome and Edge on a computer. It does not work in the LinkedIn app or in phone browsers.</p></details>
-        <details><summary>Does it work on Mac, and do I need to be logged in?</summary><p>Yes to both. It runs in Chrome or Edge on Windows, Mac and Linux, and it works while you are logged in to LinkedIn.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="final">
-    <div class="wrap">
-      <h2 class="rv">Be early on the next job you want.</h2>
-      <p class="rv">Free. Private. Set up in under a minute.</p>
-      <a class="btn btn--go rv" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add to Chrome, it's free</a>
-      <small class="rv" data-edge-alt>Also on <a href="https://microsoftedge.microsoft.com/addons/detail/hnjfgommfnihplmlicjdfkheokdmnnep">Microsoft Edge</a></small>
-    </div>
-  </section>
+<section class="faq" id="faq">
+  <h2>Good questions.</h2>
+  <details><summary>Is EarlyApply free?</summary><p>The LinkedIn filters and alerts are free. At launch the resume maker is free too, and you get 2 job resumes and 20 job scores to try.</p></details>
+  <details><summary>Which AI do you use?</summary><p>Claude, made by Anthropic. It thinks before it answers.</p></details>
+  <details><summary>Does it apply to jobs for me?</summary><p>No. You read the job and apply yourself.</p></details>
+  <details><summary>Will it invent things about me?</summary><p>Lines come from your profile or the answers you confirm, and checks run after the AI writes. Read your resume before you send it.</p></details>
+  <details><summary>Will LinkedIn block my account?</summary><p>EarlyApply filters and sorts your LinkedIn job search. To find job labels and new jobs, it also asks LinkedIn for some job pages and its public job list, from your own browser. Job Radar refreshes your search tab like you would. EarlyApply never applies, clicks or sends messages for you.</p></details>
+  <details><summary>Does it work on my phone?</summary><p>No. It is a browser extension for Chrome and Edge on a computer.</p></details>
+</section>
+<p class="guides" id="guides"><b>Free guides:</b> <a href="how-to-use-earlyapply.html">How to use EarlyApply</a><a href="linkedin-new-job-search-sort-by-most-recent.html">Sort LinkedIn jobs by most recent</a><a href="linkedin-jobs-posted-last-hour.html">Jobs posted in the last hour</a><a href="hide-promoted-reposted-jobs-linkedin.html">Remove promoted jobs</a><a href="linkedin-job-search-url-parameters.html">LinkedIn URL codes</a><a href="filter-out-reposted-jobs-linkedin.html">Filter out reposted jobs</a><a href="linkedin-instant-job-alerts.html">LinkedIn job alerts within minutes</a><a href="linkedin-classic-job-search.html">Get classic job search back</a><a href="hide-applied-jobs-linkedin.html">Hide applied jobs</a><a href="how-to-choose-linkedin-job-search-extension.html">Choose a job search extension</a><a href="linkedin-easy-apply-questions.html">Easy Apply questions</a></p>
 </main>
-
-<footer>
-  <div class="wrap">
-    <a class="brand" href="./"><img src="logo.png" alt="" width="22" height="22">EarlyApply</a>
-    <nav><a href="how-to-use-earlyapply.html">How to use EarlyApply</a><a href="linkedin-new-job-search-sort-by-most-recent.html">Guide: sort by most recent</a><a href="linkedin-jobs-posted-last-hour.html">Guide: jobs posted in the last hour</a><a href="hide-promoted-reposted-jobs-linkedin.html">Guide: remove promoted jobs</a><a href="filter-out-reposted-jobs-linkedin.html">Guide: filter out reposted jobs</a><a href="linkedin-job-search-url-parameters.html">Guide: URL parameters</a><a href="linkedin-instant-job-alerts.html">Guide: instant job alerts</a><a href="linkedin-easy-apply-questions.html">Guide: Easy Apply questions</a><a href="linkedin-classic-job-search.html">Guide: classic job search</a><a href="hide-applied-jobs-linkedin.html">Guide: hide applied jobs</a><a href="how-to-choose-linkedin-job-search-extension.html">Guide: how to choose an extension</a><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav>
-    <p>EarlyApply is an independent project and is not affiliated with LinkedIn Corporation.</p>
-  </div>
-</footer>
-
+<footer class="w"><b><svg class="radar" width="34" height="34" viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="29" fill="url(#tilee)"/><circle cx="64" cy="64" r="58" fill="url(#aurae)"/><circle cx="64" cy="64" r="45" fill="url(#dishe)"/><path d="M64.0 14.5L64.0 7.0" stroke="#a6ffd9" stroke-opacity="1" stroke-width="1.9" stroke-linecap="round"/><path d="M69.17 14.77L69.54 11.29" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M74.29 15.58L75.02 12.16" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M79.3 16.92L80.38 13.59" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M84.13 18.78L85.56 15.58" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M88.75 21.13L91.5 16.37" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M93.1 23.95L95.15 21.12" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M97.12 27.21L99.46 24.61" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M100.79 30.88L103.39 28.54" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M104.05 34.9L106.88 32.85" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M106.87 39.25L111.63 36.5" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M109.22 43.87L112.42 42.44" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M111.08 48.7L114.41 47.62" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M112.42 53.71L115.84 52.98" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M113.23 58.83L116.71 58.46" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M113.5 64.0L121.0 64.0" stroke="#a6ffd9" stroke-opacity="1" stroke-width="1.9" stroke-linecap="round"/><path d="M113.23 69.17L116.71 69.54" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M112.42 74.29L115.84 75.02" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M111.08 79.3L114.41 80.38" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M109.22 84.13L112.42 85.56" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M106.87 88.75L111.63 91.5" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M104.05 93.1L106.88 95.15" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M100.79 97.12L103.39 99.46" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M97.12 100.79L99.46 103.39" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M93.1 104.05L95.15 106.88" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M88.75 106.87L91.5 111.63" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M84.13 109.22L85.56 112.42" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M79.3 111.08L80.38 114.41" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M74.29 112.42L75.02 115.84" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M69.17 113.23L69.54 116.71" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M64.0 113.5L64.0 121.0" stroke="#a6ffd9" stroke-opacity="1" stroke-width="1.9" stroke-linecap="round"/><path d="M58.83 113.23L58.46 116.71" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M53.71 112.42L52.98 115.84" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M48.7 111.08L47.62 114.41" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M43.87 109.22L42.44 112.42" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M39.25 106.87L36.5 111.63" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M34.9 104.05L32.85 106.88" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M30.88 100.79L28.54 103.39" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M27.21 97.12L24.61 99.46" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M23.95 93.1L21.12 95.15" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M21.13 88.75L16.37 91.5" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M18.78 84.13L15.58 85.56" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M16.92 79.3L13.59 80.38" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M15.58 74.29L12.16 75.02" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M14.77 69.17L11.29 69.54" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M14.5 64.0L7.0 64.0" stroke="#a6ffd9" stroke-opacity="1" stroke-width="1.9" stroke-linecap="round"/><path d="M14.77 58.83L11.29 58.46" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M15.58 53.71L12.16 52.98" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M16.92 48.7L13.59 47.62" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M18.78 43.87L15.58 42.44" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M21.13 39.25L16.37 36.5" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M23.95 34.9L21.12 32.85" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M27.21 30.88L24.61 28.54" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M30.88 27.21L28.54 24.61" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M34.9 23.95L32.85 21.12" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M39.25 21.13L36.5 16.37" stroke="#a6ffd9" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/><path d="M43.87 18.78L42.44 15.58" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M48.7 16.92L47.62 13.59" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M53.71 15.58L52.98 12.16" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M58.83 14.77L58.46 11.29" stroke="#a6ffd9" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/><path d="M19.5 64H108.5M64 19.5V108.5" stroke="#a6ffd9" stroke-opacity=".2" stroke-width="1"/><g class="hand"><path d="M64 64L93.62 32.01A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L91.99 30.57A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L90.09 29.07A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L87.98 27.58A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L85.66 26.16A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L83.16 24.84A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L80.49 23.64A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L77.66 22.6A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L74.7 21.73A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L71.61 21.07A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L68.42 20.62A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L65.14 20.42A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L61.81 20.46A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L58.43 20.76A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L55.05 21.33A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L51.67 22.18A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L48.33 23.31A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L45.06 24.73A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L41.87 26.43A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L38.81 28.41A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L35.9 30.66A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L33.16 33.18A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L30.62 35.95A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L28.32 38.95A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L26.26 42.16A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><path d="M64 64L24.48 45.57A43.6 43.6 0 0 1 94.83 33.17Z" fill="#52ffb4" fill-opacity="0.0700"/><g filter="url(#soft)"><path d="M64 64L95.82 32.18" stroke="#a6ffd9" stroke-width="5.4" stroke-linecap="round"/></g><path d="M64 64L95.82 32.18" stroke="#f4fffa" stroke-width="2.8" stroke-linecap="round"/></g><g filter="url(#soft)"><circle cx="64" cy="64" r="45" fill="none" stroke="url(#neone)" stroke-width="5.5" stroke-opacity="0.95"/></g><circle cx="64" cy="64" r="45" fill="none" stroke="url(#neone)" stroke-width="3.2" stroke-opacity="1"/><circle cx="64" cy="64" r="31" fill="none" stroke="#a6ffd9" stroke-width="1" stroke-opacity="0.34"/><circle cx="64" cy="64" r="18" fill="none" stroke="url(#neone)" stroke-width="1.8" stroke-opacity="0.75"/><circle cx="32.99" cy="75.29" r="2.2" fill="#a6ffd9" fill-opacity=".7"/><circle cx="76.93" cy="80.55" r="1.6" fill="#a6ffd9" fill-opacity=".45"/><g class="found"><circle cx="72.15" cy="33.57" r="11" fill="url(#glow)" fill-opacity=".75"/><circle cx="72.15" cy="33.57" r="6.6" fill="none" stroke="#ffd861" stroke-opacity=".6" stroke-width=".9"/><circle cx="72.15" cy="33.57" r="3.6" fill="url(#blip)"/></g><circle class="ping" cx="72.15" cy="33.57" r="8" fill="none" stroke="#ffd861" stroke-width="1.1"/><circle cx="64" cy="64" r="8.2" fill="#a6ffd9" fill-opacity=".3"/><circle cx="64" cy="64" r="4.6" fill="#f4fffa"/><path d="M29 1H99C116 1 127 12 127 29V37C96 53 32 53 1 37V29C1 12 12 1 29 1Z" fill="url(#gloss)"/><rect x=".8" y=".8" width="126.4" height="126.4" rx="28.4" fill="none" stroke="url(#rime)" stroke-width="1.6"/></svg>EarlyApply <i>AI</i></b><a href="pricing.html">Pricing</a><a href="terms.html">Terms of Service</a><a href="refund.html">Refund Policy</a><a href="privacy.html">Privacy policy</a><a href="support.html">Support</a><p>EarlyApply is an independent project and is not affiliated with LinkedIn Corporation. LinkedIn is a trademark of LinkedIn Corporation.</p></footer>
 <script>
   // In Microsoft Edge: the store buttons go to the Edge Add-ons store and say "Edge".
   (function () {
@@ -764,94 +433,48 @@ footer p { flex-basis: 100%; margin: 6px 0 0; }
     p.textContent = 'EarlyApply works in Chrome and Edge on a computer. Open this page on your computer to install it.';
     anchor.insertAdjacentElement('afterend', p);
   })();
-
-  // Reveal on scroll; the race track fills when it comes into view.
-  (function () {
-    var still = !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var items = document.querySelectorAll('.rv');
-    var track = document.querySelector('[data-track]');
-    if (still) { items.forEach(function (el) { el.classList.add('in'); }); track.style.setProperty('--fill', '100%'); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in'); io.unobserve(e.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    items.forEach(function (el, i) { el.style.transitionDelay = (el.classList.contains('stop') ? (i % 5) * 0.15 : 0) + 's'; io.observe(el); });
-    new IntersectionObserver(function (entries, obs) {
-      if (entries[0].isIntersecting) { track.style.setProperty('--fill', '100%'); obs.disconnect(); }
-    }, { threshold: 0.5 }).observe(track);
-  })();
-
-  // "Hide the noise": click Hide company, add a title word, and the jobs slide out and STAY hidden (it plays once).
-  (function () {
-    var box = document.querySelector('[data-hide]');
-    if (!box) return;
-    var rows = {}, chips = {};
-    box.querySelectorAll('[data-step]').forEach(function (r) { rows[r.getAttribute('data-step')] = r; });
-    box.querySelectorAll('[data-chip]').forEach(function (c) { chips[c.getAttribute('data-chip')] = c; });
-    var out = function (k) { rows[k].classList.add('out'); };
-    var chip = function (k) { chips[k].classList.add('in'); };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ['company', 'promoted', 'role'].forEach(function (k) { out(k); chip(k === 'promoted' ? 'company' : k); }); return; }
-    var btn = rows.company.querySelector('.hide-btn');
-    var at = function (ms, fn) { setTimeout(fn, ms); };
-    var play = function () {
-      at(600, function () { btn.classList.add('press'); });      // 1. click "Hide company"
-      at(1000, function () { out('company'); chip('company'); }); // 2. the job goes, the company is saved
-      at(1900, function () { out('promoted'); });                  // 3. promoted jobs are hidden by themselves
-      at(2800, function () { chip('role'); });                     // 4. a title word is added
-      at(3300, function () { out('role'); });                      // 5. every "Senior" job goes
-    };
-    new IntersectionObserver(function (entries, obs) {
-      if (entries[0].isIntersecting) { obs.disconnect(); play(); }
-    }, { threshold: 0.5 }).observe(box);
-  })();
-
-  // Support email: Copy puts the address on the clipboard (a mailto link does nothing without a mail app).
-  document.querySelectorAll('[data-copy]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () {
-        b.textContent = 'Copied ✓';
-        setTimeout(function () { b.textContent = 'Copy'; }, 1800);
-      });
-    });
-  });
-
-  // Video: YouTube loads only when clicked.
-  (function () {
-    var box = document.querySelector('[data-video]');
-    box.querySelector('a').addEventListener('click', function (e) {
-      if (location.protocol === 'file:') return; // YouTube won't play embedded in a local file (error 153): open it on YouTube instead
-      e.preventDefault();
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-video') + '?autoplay=1&rel=0';
-      f.title = 'EarlyApply in one minute';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without a referrer (error 153)
-      box.replaceChildren(f);
-    });
-  })();
 </script>
 <script>
-  // WHAT: switches the demo list. WHY: visitors see the difference; it auto-plays once, then stays still.
-  (function () {
-    var demo = document.querySelector('[data-demo]');
-    var buttons = demo.querySelectorAll('[data-set]');
-    var timer;
-    // WHAT: shows one state and marks its button. WHY: used by clicks and by the single auto-play.
-    function show(state) {
-      demo.setAttribute('data-state', state);
-      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === state)); });
-    }
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () { clearTimeout(timer); show(b.getAttribute('data-set')); });
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('js');
+  function all(q){return Array.prototype.slice.call(document.querySelectorAll(q))}
+  function watch(list,opt,fn){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);fn(e.target)}})},opt);
+    list.forEach(function(el){io.observe(el)});
+  }
+  watch(all('.kw,.mk,.path'),{threshold:.6},function(el){el.classList.add('on')});
+  function reveal(q,x,y,step){
+    all(q).forEach(function(el){
+      var i=step?Array.prototype.indexOf.call(el.parentNode.children,el):0;
+      el.classList.add('rv');
+      el.style.setProperty('--x',x+'px');el.style.setProperty('--y',y+'px');el.style.setProperty('--d',(i*step)+'s');
     });
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      show('before');
-      timer = setTimeout(function () { show('after'); }, 2200);
+  }
+  reveal('.anyjob>*,.brag>*',0,34,.14);
+  reveal('.q>div:first-child',-44,0,0);
+  reveal('.q>div:last-child>.feat,.q>div:last-child>.huge,.q>div:last-child>.line',44,0,.12);
+  reveal('.asks,.next>h2,.pay>h2,.pay>p:not(.soon),.also>h2,.faq h2',0,24,0);
+  reveal('.pts li',0,16,.13);
+  reveal('.two>div',0,40,.18);
+  reveal('.also>.lead,.also>.old-search,.maker-free',0,24,0);
+  reveal('.plans>div',0,50,.14);
+  reveal('.faq details',0,18,.07);
+  watch(all('.rv'),{rootMargin:'0px 0px -8% 0px'},function(el){
+    el.classList.add('in');
+    el.addEventListener('transitionend',function done(e){if(e.target===el&&e.propertyName==='transform'){el.classList.remove('rv','in');el.removeEventListener('transitionend',done)}});
+  });
+  watch(all('.plans .p'),{threshold:.8},function(el){
+    var end=parseInt(el.textContent.slice(1),10),start;
+    if(!end)return;
+    function tick(t){
+      start=start||t;var k=Math.min(1,(t-start)/1100);
+      el.textContent='$'+Math.round(end*(1-Math.pow(1-k,3)));
+      if(k<1)requestAnimationFrame(tick);
     }
-  })();
+    requestAnimationFrame(tick);
+  });
+})();
 </script>
 </body>
 </html>

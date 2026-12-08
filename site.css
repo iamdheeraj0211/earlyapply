@@ -300,7 +300,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 .footer .brand { font-size: 16px; }
 .footer .brand img { width: 24px; height: 24px; }
-.footer nav { display: flex; gap: 20px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .footer nav a { color: var(--muted); }
 .footer p { flex-basis: 100%; margin: 6px 0 0; }
 

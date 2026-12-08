@@ -1,0 +1,54 @@
+/* The pricing page look, for every page: green to blue, soft glow, round white cards, gold marks.
+   Loaded last, so it sits on top of site.css, guide.css and the home page styles. */
+:root { --blue: #0a66c2; --grad: linear-gradient(135deg, #057642, #0a66c2); --yellow: #ffcf5c; --lift: 0 18px 46px rgba(10, 70, 110, .12); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(720px 420px at 4% 0, rgba(5,118,66,.11), transparent 70%), radial-gradient(780px 460px at 98% 6%, rgba(10,102,194,.13), transparent 70%); }
+
+/* Headlines */
+.hero h1 em, .hero2 h1 em, .doc-hero h1, article h1, .hero > div > h1, .hero--solo h1, .final h2, .zeros div {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.hero h1 em { padding-bottom: .06em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.final__card h2 { color: transparent; }
+
+/* Small labels above headings */
+.eyebrow, .kicker { display: inline-block; padding: 2px 12px; border-radius: 99px; background: var(--grad); color: #fff; }
+
+/* Buttons and "on" states */
+.btn--primary, .btn--go, .nav .btn, .cta .btn, .toolbar .btn, .way .btn, .send .btn, .you, .chip.on, .pill.on, .seg i.on,
+.demo__switch button[aria-pressed="true"], .screen .play, .hide-btn.press, .goal .bar i {
+  background: var(--grad); color: #fff; border-color: transparent; }
+.nav__links .btn--primary, .nav__links .btn--primary:hover, .nav nav a.btn:hover { color: #fff; }
+.btn--primary, .btn--go, .cta .btn, .way .btn { box-shadow: 0 12px 28px rgba(10,102,194,.28); }
+.btn--primary:hover, .btn--go:hover { box-shadow: 0 16px 36px rgba(10,102,194,.38); }
+
+/* Number circles */
+ol.steps > li::before, .how__steps b, .prose h2 span {
+  display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--grad); color: #fff; font: 800 13px var(--body); letter-spacing: 0; }
+.prose h2 span { display: inline-grid; vertical-align: middle; }
+.how__steps b { width: 40px; height: 40px; font-size: 16px; }
+.num { -webkit-text-stroke: 0; background: var(--grad); -webkit-background-clip: text; background-clip: text; opacity: .5; }
+
+/* Cards */
+.feature, .band, .final__card, .summary li, .contact-card, .demo, .cta, .answer, .way, .toc.toc--card, article .toc, .related-guides, .piece:not(.toast):not(.you), .pfaq details {
+  border-radius: 20px; box-shadow: var(--lift); }
+.feature, .final__card, .summary li, .contact-card, .cta, .answer, .way, article .toc, .related-guides { background: #fff; border-color: rgba(10,70,110,.1); }
+.answer { border-left: 4px solid var(--blue); }
+.way--main { border: 2px solid var(--blue); }
+.demo__list .piece.piece.piece { box-shadow: none; border-radius: 14px; }
+.shot--hero, .shot img { box-shadow: var(--lift); }
+
+/* Gold marks, as on the pricing page */
+.tag-new, .watch__new, .way--main .way__tag { background: var(--yellow); color: #3d2c00; }
+.way--main .way__tag { display: inline-block; padding: 1px 10px; border-radius: 99px; }
+
+.nav { border-bottom-color: rgba(10,70,110,.1); }
+.footer, footer { border-top: 2px solid; border-image: var(--grad) 1; }
+
+.nav__links { align-items: center; }
+.about .kicker { display: block; padding: 0; border-radius: 0; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Terms and Refund: one centred white card */
+main > .doc-hero + article.prose { max-width: 820px; margin: 28px auto 0; padding: 28px clamp(18px, 4vw, 44px); border-radius: 24px; background: #fff; box-shadow: var(--lift); }
+main > .doc-hero:has(+ article.prose) { max-width: 820px; margin-inline: auto; }
+article.prose h2 { margin: 30px 0 8px; font-size: 21px; }
+article.prose h2:first-child { margin-top: 0; }
+article.prose mark { background: var(--yellow); }
+.feature__icon { background: var(--grad); border-color: transparent; color: #fff; }
