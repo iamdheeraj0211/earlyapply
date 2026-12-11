@@ -204,6 +204,14 @@
 
     <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#params">Every parameter we tested</a></li><li><a href="#how-we-tested">How we tested</a></li><li><a href="#copy-paste-links-logged-out">Copy-paste links (logged out)</a></li><li><a href="#builder">Build your own link</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#questions">Questions</a></li></ul></nav>
 
+    <h2 id="quick-answers">Quick answers</h2>
+    <h3>Which LinkedIn job search URL parameters still work?</h3>
+    <p>Four work both logged out and logged in: <code>keywords</code>, <code>f_TPR</code> (date posted), <code>f_AL=true</code> (Easy Apply) and <code>f_EA=true</code> (under 10 applicants). <code>f_WT</code> (workplace type) works only logged in. We tested them in October and November 2026 with real searches, in a clean logged-out browser and in a signed-in account.</p>
+    <h3>Does sortBy=DD still sort LinkedIn jobs by newest?</h3>
+    <p>No. <code>sortBy=DD</code> does nothing, logged out or logged in. In our clean-browser test we ran 4 searches, each with a 1-hour and a 24-hour window, with no sort, <code>sortBy=DD</code> and <code>sortBy=R</code>. That was 24 runs. The order was the same every time, and not newest first.</p>
+    <h3>How do I show only LinkedIn jobs posted in the last hour?</h3>
+    <p>Open <code>linkedin.com/jobs/search</code> in a private window, search, and add <code>&amp;f_TPR=r3600</code> to the address. <code>f_TPR</code> is the date posted in seconds, so <code>r3600</code> is one hour. Logged in, LinkedIn treats anything under 24 hours as 24 hours, so this trick works only logged out.</p>
+
     <h2 id="params">Every parameter we tested</h2>
     <table>
       <thead><tr><th>Parameter</th><th>What it should do</th><th>Logged out</th><th>Logged in (AI search)</th></tr></thead>
@@ -308,14 +316,6 @@
       <a class="btn" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add EarlyApply to Chrome, free</a>
       <small>The filters need no account. <span data-edge-alt>Also on <a href="https://microsoftedge.microsoft.com/addons/detail/hnjfgommfnihplmlicjdfkheokdmnnep">Microsoft Edge</a>. </span><a href="./">See how it works →</a></small>
     </section>
-
-    <h2 id="quick-answers">Quick answers</h2>
-    <h3>Which LinkedIn job search URL parameters still work?</h3>
-    <p>Four work both logged out and logged in: <code>keywords</code>, <code>f_TPR</code> (date posted), <code>f_AL=true</code> (Easy Apply) and <code>f_EA=true</code> (under 10 applicants). <code>f_WT</code> (workplace type) works only logged in. We tested them in October and November 2026 with real searches, in a clean logged-out browser and in a signed-in account.</p>
-    <h3>Does sortBy=DD still sort LinkedIn jobs by newest?</h3>
-    <p>No. <code>sortBy=DD</code> does nothing, logged out or logged in. In our clean-browser test we ran 4 searches, each with a 1-hour and a 24-hour window, with no sort, <code>sortBy=DD</code> and <code>sortBy=R</code>. That was 24 runs. The order was the same every time, and not newest first.</p>
-    <h3>How do I show only LinkedIn jobs posted in the last hour?</h3>
-    <p>Open <code>linkedin.com/jobs/search</code> in a private window, search, and add <code>&amp;f_TPR=r3600</code> to the address. <code>f_TPR</code> is the date posted in seconds, so <code>r3600</code> is one hour. Logged in, LinkedIn treats anything under 24 hours as 24 hours, so this trick works only logged out.</p>
 
     <h2 id="questions">Questions</h2>
     <details><summary>What are LinkedIn job search URL parameters?</summary><p>They are the settings after the question mark in a LinkedIn jobs address, for example <code>f_TPR=r3600</code> for the last hour or <code>f_AL=true</code> for Easy Apply. You can type them in the address bar to set a filter that the menu does not offer, or to save a search as a bookmark.</p></details>
