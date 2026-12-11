@@ -243,6 +243,22 @@
     <p>People look for this under many names: the old job search, the classic job search, the legacy or traditional job search, or just the "normal" job search from before LinkedIn's AI search. LinkedIn's own button said <strong>Switch to classic job search</strong>. They all mean the same thing: the keyword search with filters and a <strong>Most recent</strong> sort that you could use before the AI-powered search replaced it. The steps above work whichever name you searched for.</p>
     <p>If you came looking for a Chrome extension that brings it back: <a href="./">EarlyApply</a> does not restore LinkedIn's classic page. It adds back what people miss most from it, a <strong>★ Newest jobs</strong> button that lists your search newest first, and 15-minute to 12-hour buttons that hide older jobs.</p>
 
+    <h2 id="quick-answers">Quick answers</h2>
+    <h3>Can you switch back to LinkedIn classic job search?</h3>
+    <p>No, not while you are logged in. LinkedIn removed the "Switch to classic job search" button and moved everyone to its AI-powered search. The old address now redirects to the new one. The closest option is LinkedIn's logged-out job list: open <code>linkedin.com/jobs/search</code> in a private window and search there.</p>
+    <h3>Does the f_TPR last-hour filter still work on LinkedIn?</h3>
+    <p>Only when you are logged out. Logged in, LinkedIn's AI search treats any time filter under 24 hours as 24 hours. Logged out, adding <code>f_TPR=r3600</code> to the address still shows only jobs from the last hour. The list is not sorted by date, so read the "posted X ago" line.</p>
+    <h3>Can you still sort LinkedIn jobs by most recent?</h3>
+    <p>No. LinkedIn's AI search has no Most recent sort, and <code>sortBy=DD</code> changed nothing in our November 2026 test. Logged in, the free EarlyApply extension adds a <strong>★ Newest jobs</strong> button that lists your search newest first, from LinkedIn's public job list. Without it, pick Past 24 hours and check each job's posted time.</p>
+
+    <h2 id="how-we-tested">How we tested</h2>
+    <ul class="notes">
+      <li><strong>October 2026:</strong> a "sales" search in the United States. Logged in, a "last hour" search showed jobs 2 to 21 hours old. Logged out, the same search showed only jobs under an hour old, but not in date order.</li>
+      <li><strong>November 2026:</strong> in a clean browser, <code>sortBy=DD</code> changed nothing.</li>
+      <li><strong>Re-checked 11 Dec 2026:</strong> a "sales" search with <code>f_TPR=r3600</code>. Logged out, the first 30 jobs were all from 22 minutes to "1 hour ago", and not in date order, even with <code>sortBy=DD</code>. Logged in, all 25 jobs on the first page were older than 1 hour, and the first one was 3 hours old.</li>
+      <li><strong>Limits:</strong> LinkedIn changes often, and it shows different jobs to different people. If this does not match what you see, tell us.</li>
+    </ul>
+
     <h2 id="questions">Questions</h2>
     <details><summary>Can I switch back to classic job search on LinkedIn?</summary><p>Not while logged in. LinkedIn removed the Switch to classic job search button, and the old address now opens the AI-powered search. The closest thing is LinkedIn's logged-out job list: open <code>linkedin.com/jobs/search</code> in a private window.</p></details>
     <details><summary>Why can't I sort LinkedIn jobs by Most recent anymore?</summary><p>LinkedIn's AI-powered search has no sort option. Results are ordered by relevance only. The logged-out list ignores <code>sortBy=DD</code> too (we tested this in November 2026), so the sort does not come back that way. Logged in, the free EarlyApply extension adds a <strong>★ Newest jobs</strong> button that lists your search newest first.</p></details>
