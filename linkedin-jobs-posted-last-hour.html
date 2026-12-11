@@ -23,7 +23,7 @@
   "headline": "How to see LinkedIn jobs posted in the last hour",
   "description": "Change f_TPR in the LinkedIn job search address to see jobs posted in the last hour, 30 minutes or 15 minutes.",
   "datePublished": "2026-10-23",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-12",
   "image": "https://earlyapplyai.com/img/share.jpg",
   "mainEntityOfPage": "https://earlyapplyai.com/linkedin-jobs-posted-last-hour.html",
   "author": { "@type": "Person", "name": "Dheeraj", "url": "https://iamdheeraj0211.github.io/", "sameAs": ["https://www.linkedin.com/in/iamdheeraj0211/"] },
@@ -114,7 +114,7 @@
   <div>
     <span class="kicker">LinkedIn job search guide</span>
     <h1>How to see LinkedIn jobs posted in the last hour</h1>
-    <p class="byline">By <a href="https://iamdheeraj0211.github.io/">Dheeraj</a> · Tested Oct 2026 · Updated Nov 2026</p>
+    <p class="byline">By <a href="https://iamdheeraj0211.github.io/">Dheeraj</a> · Tested Oct 2026 · Updated Dec 2026</p>
     <div class="answer">
       <strong>Short answer:</strong> LinkedIn's menu stops at <b>Past 24 hours</b>. You can still see jobs from the last hour. Pick one of two ways.
     </div>
@@ -179,6 +179,12 @@
       </li>
     </ol>
 
+    <h2 id="quick-answers">Quick answers</h2>
+    <h3>Can you filter LinkedIn jobs by the last hour?</h3>
+    <p>Not from the menu, which stops at Past 24 hours. In the search address, change <code>f_TPR=r86400</code> to <code>f_TPR=r3600</code> (3,600 seconds). It works only when you are logged out, for example in a private window. Logged in, LinkedIn's AI search treats anything shorter than 24 hours as 24 hours.</p>
+    <h3>What does f_TPR=r3600 mean on LinkedIn?</h3>
+    <p><code>f_TPR</code> is LinkedIn's Date posted filter in the search address. The value is <code>r</code> plus a number of seconds, so <code>r3600</code> means posted in the last 3,600 seconds, which is one hour. You can use other numbers, such as <code>r900</code> for 15 minutes or <code>r10800</code> for 3 hours.</p>
+
     <h2>Jobs posted in the last 15 minutes, 30 minutes or 3 hours (f_TPR codes)</h2>
     <p><code>f_TPR</code> is LinkedIn's <strong>Date posted</strong> filter in the search address. The value is <code>r</code> plus a number of seconds: <code>f_TPR=r86400</code> means "posted in the last 86,400 seconds", which is 24 hours. Use any number of seconds. These are the useful ones:</p>
     <table>
@@ -196,6 +202,12 @@
       </tbody>
     </table>
     <p>Very short windows like 15 minutes often show few or no jobs for narrow searches. Start with 1 hour and go shorter if there are plenty. Looking for the other codes, like Easy Apply and under 10 applicants? See <a href="linkedin-job-search-url-parameters.html">which LinkedIn URL parameters still work</a>.</p>
+
+    <h2 id="how-we-tested">How we tested</h2>
+    <ul class="notes">
+      <li><strong>11 Dec 2026:</strong> a "sales" search with <code>f_TPR=r3600</code>. Logged out, the first 30 jobs were all from 22 minutes to "1 hour ago", and not in date order. Logged in, all 25 jobs on the first page were older than 1 hour, and the first one was 3 hours old.</li>
+      <li><strong>Limits:</strong> LinkedIn changes often, and it shows different jobs to different people. If this does not match what you see, tell us.</li>
+    </ul>
 
     <h2>Good to know</h2>
     <ul class="notes">
