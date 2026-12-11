@@ -74,6 +74,16 @@
    "@type": "Question",
    "name": "Can I hide jobs I already applied to?",
    "acceptedAnswer": { "@type": "Answer", "text": "LinkedIn has no filter for it. EarlyApply adds an Applied button in its Hide row." }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a direct link to LinkedIn's classic job search?",
+   "acceptedAnswer": { "@type": "Answer", "text": "No. When you are logged in, the old classic address redirects to LinkedIn's new AI-powered search. The nearest thing is the logged-out job list at linkedin.com/jobs/search. Open it in a private window, add f_TPR=r3600 to the address to see only jobs from the last hour, and bookmark it so it opens in one click." }
+  },
+  {
+   "@type": "Question",
+   "name": "Is LinkedIn retiring the classic job search?",
+   "acceptedAnswer": { "@type": "Answer", "text": "LinkedIn has already removed it. The Switch to classic job search button is gone, and logged-in accounts now use the AI-powered search. We know of no setting that brings it back. What still works is the logged-out job list in a private window, and the free EarlyApply extension, which adds a Newest jobs button on the new search." }
   }
  ]
 }
@@ -244,12 +254,16 @@
     <p>If you came looking for a Chrome extension that brings it back: <a href="./">EarlyApply</a> does not restore LinkedIn's classic page. It adds back what people miss most from it, a <strong>★ Newest jobs</strong> button that lists your search newest first, and 15-minute to 12-hour buttons that hide older jobs.</p>
 
     <h2 id="quick-answers">Quick answers</h2>
-    <h3>Can you switch back to LinkedIn classic job search?</h3>
+    <h3>How do I switch back to the old (classic) LinkedIn job search?</h3>
     <p>No, not while you are logged in. LinkedIn removed the "Switch to classic job search" button and moved everyone to its AI-powered search. The old address now redirects to the new one. The closest option is LinkedIn's logged-out job list: open <code>linkedin.com/jobs/search</code> in a private window and search there.</p>
     <h3>Does the f_TPR last-hour filter still work on LinkedIn?</h3>
     <p>Only when you are logged out. Logged in, LinkedIn's AI search treats any time filter under 24 hours as 24 hours. Logged out, adding <code>f_TPR=r3600</code> to the address still shows only jobs from the last hour. The list is not sorted by date, so read the "posted X ago" line.</p>
     <h3>Can you still sort LinkedIn jobs by most recent?</h3>
     <p>No. LinkedIn's AI search has no Most recent sort, and <code>sortBy=DD</code> changed nothing in our November 2026 test. Logged in, the free EarlyApply extension adds a <strong>★ Newest jobs</strong> button that lists your search newest first, from LinkedIn's public job list. Without it, pick Past 24 hours and check each job's posted time.</p>
+    <h3>Is there a direct link to LinkedIn's classic job search?</h3>
+    <p>No. When you are logged in, the old classic address redirects to LinkedIn's new AI-powered search. The nearest thing is the logged-out job list at <code>linkedin.com/jobs/search</code>. Open it in a private window, add <code>f_TPR=r3600</code> to the address to see only jobs from the last hour, and bookmark it so it opens in one click.</p>
+    <h3>Is LinkedIn retiring the classic job search?</h3>
+    <p>LinkedIn has already removed it. The "Switch to classic job search" button is gone, and logged-in accounts now use the AI-powered search. We know of no setting that brings it back. What still works is the logged-out job list in a private window, and the free EarlyApply extension, which adds a <strong>★ Newest jobs</strong> button on the new search.</p>
 
     <h2 id="how-we-tested">How we tested</h2>
     <ul class="notes">
