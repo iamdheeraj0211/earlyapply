@@ -64,6 +64,28 @@
   if (document.readyState === 'complete') tagStoreLinks();
   else document.addEventListener('DOMContentLoaded', tagStoreLinks);
 
+  // WHAT: puts the browser's own name in the Chrome-store install buttons ("Add to Brave", or "Add to your browser").
+  // WHY: Brave, Vivaldi, Opera and Arc users otherwise read "Add to Chrome". Edge is handled by each page's own script (link to the Edge store).
+  // Real Chrome lists "Google Chrome" in its brands, so it keeps the text. Brave hides its name, so it is asked directly.
+  // Any other Chromium browser gets the neutral text. If the browser gives no brands at all, the text stays as it is.
+  function nameInstallButtons() {
+    var ua = navigator.userAgent;
+    if (!/Chrome\//.test(ua) || /Mobi|Android|iPhone|iPad|iPod|CriOS|FxiOS|\sEdg\//.test(ua)) return;
+    var brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+    if (!brands.length || brands.some(function (b) { return b.brand === 'Google Chrome'; })) return;
+
+    // WHAT: swaps the word Chrome for the given name in the buttons that still go to the Chrome store.
+    function rename(name) {
+      document.querySelectorAll('a[data-store][href*="chromewebstore.google.com/detail/"]').forEach(function (a) {
+        a.childNodes.forEach(function (n) { if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace('Chrome', name); });
+      });
+    }
+    var brave = navigator.brave && typeof navigator.brave.isBrave === 'function' ? navigator.brave.isBrave() : Promise.resolve(false);
+    brave.then(function (yes) { rename(yes ? 'Brave' : 'your browser'); }, function () { rename('your browser'); });
+  }
+  if (document.readyState === 'complete') nameInstallButtons();
+  else document.addEventListener('DOMContentLoaded', nameInstallButtons);
+
   // WHAT: guesses if this browser can install the extension. WHY: separates phone and Safari clicks.
   function canInstall() {
     var ua = navigator.userAgent;
