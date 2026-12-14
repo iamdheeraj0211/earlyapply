@@ -16,7 +16,7 @@ main#main.wrap, .footer .wrap { width: min(1120px, 100% - 40px); }
 /* Support, Terms and Refund stay centred (theme.css). */
 
 /* Pricing: the first line must not touch the header. */
-body:has(.top__link[href="pricing.html"][aria-current]) main#main > :first-child { padding-top: 28px; }
+body:has(.top__link[href="pricing"][aria-current]) main#main > :first-child { padding-top: 28px; }
 
 /* One footer for every page. */
 footer.bottom { display: block; width: 100%; max-width: none; margin: 64px 0 0; padding: 30px 0 40px; background: none; text-align: left; }

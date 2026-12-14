@@ -107,8 +107,8 @@
   <nav class="top__w" aria-label="Main">
     <a class="top__brand" href="./"><img src="logo.png" alt="" width="36" height="36"><span>EarlyApply</span> <i>AI</i></a>
     <a class="top__link" href="./#how">How it works</a>
-    <a class="top__link" href="pricing.html">Pricing</a>
-    <a class="top__link" href="support.html">Support</a>
+    <a class="top__link" href="pricing">Pricing</a>
+    <a class="top__link" href="support">Support</a>
     <a class="top__add" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add to Chrome</a>
   </nav>
 </header>
@@ -163,7 +163,7 @@
       </label>
         <button class="btn btn--primary" id="send" type="submit" disabled>Send</button>
       </div>
-      <p class="small">Sends only the reason you pick, the text you type, your extension version and browser name (Chrome or Edge), and your email only if you add it (used only to reply). If you close this page after picking a reason, only the reason is still saved (with the version and browser name). Your text and email are saved only when you press Send. <a href="privacy.html">Privacy</a> · Need help? <a href="https://mail.google.com/mail/?view=cm&fs=1&to=connect.earlyapply@gmail.com" target="_blank" rel="noopener">connect.earlyapply@gmail.com</a></p>
+      <p class="small">Sends only the reason you pick, the text you type, your extension version and browser name (Chrome or Edge), and your email only if you add it (used only to reply). If you close this page after picking a reason, only the reason is still saved (with the version and browser name). Your text and email are saved only when you press Send. <a href="privacy">Privacy</a> · Need help? <a href="https://mail.google.com/mail/?view=cm&fs=1&to=connect.earlyapply@gmail.com" target="_blank" rel="noopener">connect.earlyapply@gmail.com</a></p>
     </form>
 
     <div class="thanks" id="thanks" role="status">
@@ -183,25 +183,25 @@
     <nav aria-label="Footer">
       <a class="bottom__brand" href="./"><img src="logo.png" alt="" width="24" height="24"><span>EarlyApply</span> <i>AI</i></a>
       <a href="./">Home</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="support.html">Support</a>
-      <a href="terms.html">Terms of Service</a>
-      <a href="refund.html">Refund Policy</a>
-      <a href="privacy.html">Privacy policy</a>
+      <a href="pricing">Pricing</a>
+      <a href="support">Support</a>
+      <a href="terms">Terms of Service</a>
+      <a href="refund">Refund Policy</a>
+      <a href="privacy">Privacy policy</a>
       <a href="https://www.linkedin.com/in/iamdheeraj0211/" rel="noopener">Made by Dheeraj</a>
     </nav>
     <p><span class="bottom__label">Guides</span>
-      <a href="how-to-use-earlyapply.html">How to use</a>
-      <a href="linkedin-new-job-search-sort-by-most-recent.html">Newest jobs first</a>
-      <a href="linkedin-jobs-posted-last-hour.html">Jobs posted in the last hour</a>
-      <a href="linkedin-instant-job-alerts.html">Instant job alerts</a>
-      <a href="hide-promoted-reposted-jobs-linkedin.html">Remove promoted jobs</a>
-      <a href="filter-out-reposted-jobs-linkedin.html">Filter out reposted jobs</a>
-      <a href="hide-applied-jobs-linkedin.html">Hide applied jobs</a>
-      <a href="linkedin-easy-apply-questions.html">Easy Apply questions</a>
-      <a href="linkedin-classic-job-search.html">Classic job search</a>
-      <a href="linkedin-job-search-url-parameters.html">URL parameters</a>
-      <a href="how-to-choose-linkedin-job-search-extension.html">How to choose an extension</a>
+      <a href="how-to-use-earlyapply">How to use</a>
+      <a href="linkedin-new-job-search-sort-by-most-recent">Newest jobs first</a>
+      <a href="linkedin-jobs-posted-last-hour">Jobs posted in the last hour</a>
+      <a href="linkedin-instant-job-alerts">Instant job alerts</a>
+      <a href="hide-promoted-reposted-jobs-linkedin">Remove promoted jobs</a>
+      <a href="filter-out-reposted-jobs-linkedin">Filter out reposted jobs</a>
+      <a href="hide-applied-jobs-linkedin">Hide applied jobs</a>
+      <a href="linkedin-easy-apply-questions">Easy Apply questions</a>
+      <a href="linkedin-classic-job-search">Classic job search</a>
+      <a href="linkedin-job-search-url-parameters">URL parameters</a>
+      <a href="how-to-choose-linkedin-job-search-extension">How to choose an extension</a>
     </p>
     <p class="bottom__note">EarlyApply is an independent project and is not affiliated with LinkedIn Corporation. LinkedIn is a trademark of LinkedIn Corporation.</p>
   </div>
@@ -234,10 +234,10 @@
 
     // Per-reason help: a short answer and a ready-made email (subject and body filled in) so the person only presses Send.
     var MAIL = 'connect.earlyapply@gmail.com';
-    var GUIDE = 'how-to-use-earlyapply.html?from=bye';
+    var GUIDE = 'how-to-use-earlyapply?from=bye';
     var HELP = {
       'Promoted / reposted jobs still showed': {
-        head: 'On LinkedIn’s new AI search, these are hidden only after you open them.', text: 'Classic job search hides them straight away. If a job still slipped through, tell us which one.', guide: 'Guide: get classic search back', guideHref: 'linkedin-classic-job-search.html?from=bye', mail: 'Email us the job',
+        head: 'On LinkedIn’s new AI search, these are hidden only after you open them.', text: 'Classic job search hides them straight away. If a job still slipped through, tell us which one.', guide: 'Guide: get classic search back', guideHref: 'linkedin-classic-job-search?from=bye', mail: 'Email us the job',
         subject: 'EarlyApply: a promoted or reposted job still showed',
         body: 'Hi,\n\nA promoted or reposted job was not hidden.\n\nJob title:\nCompany:\nMy search (keywords and location):\nBrowser (Chrome or Edge):\n\nThanks'
       },
@@ -247,7 +247,7 @@
         body: 'Hi,\n\nA job I wanted was hidden.\n\nJob title:\nCompany:\nWhich filter hid it (if you know):\n\nThanks'
       },
       "It didn't work on LinkedIn's new AI search": {
-        head: 'LinkedIn’s AI search can’t sort by date.', text: 'Click ★ Newest jobs to see your search newest first. For every filter, use the classic job search.', guide: 'Guide: get classic search back', guideHref: 'linkedin-classic-job-search.html?from=bye', mail: 'Tell us what did not work',
+        head: 'LinkedIn’s AI search can’t sort by date.', text: 'Click ★ Newest jobs to see your search newest first. For every filter, use the classic job search.', guide: 'Guide: get classic search back', guideHref: 'linkedin-classic-job-search?from=bye', mail: 'Tell us what did not work',
         subject: 'EarlyApply: it did not work on the new AI search',
         body: 'Hi,\n\nWhat I expected on the AI search:\n\nWhat happened:\n\nBrowser (Chrome or Edge):\n\nThanks'
       },
@@ -267,7 +267,7 @@
         body: 'Hi,\n\nWhat was slow or broken:\n\nBrowser (Chrome or Edge):\nComputer (Windows or Mac):\nMy search (keywords and location):\n\nThanks'
       },
       "I didn't see what it does": {
-        head: 'It adds a small bar above your LinkedIn job list.', text: 'It hides old, promoted and repeated jobs and alerts you to new ones. The guide shows every feature, with screenshots.', guide: 'Read the guide: how to use EarlyApply', guideHref: 'how-to-use-earlyapply.html?from=bye', mail: 'Tell us what was unclear',
+        head: 'It adds a small bar above your LinkedIn job list.', text: 'It hides old, promoted and repeated jobs and alerts you to new ones. The guide shows every feature, with screenshots.', guide: 'Read the guide: how to use EarlyApply', guideHref: 'how-to-use-earlyapply?from=bye', mail: 'Tell us what was unclear',
         subject: 'EarlyApply: I could not tell what it does',
         body: 'Hi,\n\nWhat I expected EarlyApply to do:\n\nWhat I saw after installing it:\n\nThanks'
       },
@@ -277,7 +277,7 @@
         body: 'Hi,\n\nWhat I want to tell you:\n\nThanks'
       },
       'I thought it would apply for me': {
-        head: 'EarlyApply doesn’t apply for you, and that’s on purpose.', text: 'It helps you see new jobs early, so you can apply yourself. The guide shows what it does.', guide: 'Read the guide: how to use EarlyApply', guideHref: 'how-to-use-earlyapply.html?from=bye', mail: 'Tell us what you expected',
+        head: 'EarlyApply doesn’t apply for you, and that’s on purpose.', text: 'It helps you see new jobs early, so you can apply yourself. The guide shows what it does.', guide: 'Read the guide: how to use EarlyApply', guideHref: 'how-to-use-earlyapply?from=bye', mail: 'Tell us what you expected',
         subject: 'EarlyApply: I thought it would apply for me',
         body: 'Hi,\n\nWhat I expected EarlyApply to do:\n\nWhere I got that idea:\n\nThanks'
       },
