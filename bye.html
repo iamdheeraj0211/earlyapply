@@ -10,91 +10,145 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
-  .bye { display: grid; grid-template-columns: 1fr 1.1fr; max-width: 1040px; margin: 28px auto 8px; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; overflow: clip; background: var(--surface); } /* clip, not hidden: "hidden" stops the Send row from sticking */
-  .bye [hidden] { display: none !important; }
-  .bye .side { padding: 32px 40px; background: #e9f1ed; display: flex; flex-direction: column; gap: 24px; }
-  .bye .ask { padding: 32px 40px; display: flex; flex-direction: column; min-width: 0; }
-  @media (max-width: 760px) { .bye { grid-template-columns: 1fr; } .bye .side, .bye .ask { padding: 26px 20px; } }
-  .bye h1 { margin: 0; font: 700 clamp(26px, 4vw, 34px)/1.15 var(--head); letter-spacing: -0.02em; }
-  .bye h2 { max-width: none; margin: 0 0 4px; font: 700 21px/1.25 var(--head); }
-  .bye .lead { margin: 0; font-size: 16px; line-height: 1.6; color: #2f423c; }
-  .bye .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5d726b; }
-  .bye .tips { border-top: 1px solid #cddbd5; padding-top: 18px; display: grid; gap: 12px; font-size: 14.5px; line-height: 1.5; color: #2f423c; }
-  .bye .tips b { color: var(--fg); }
-  .bye .sub { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
-  .bye form { display: grid; gap: 6px; }
-  .bye .why { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); cursor: pointer; font-size: 14.5px; line-height: 1.3; }
-  .bye .why:hover { border-color: var(--border-strong); }
-  .bye .why:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
-  .bye .why input { accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
-  .bye .more { display: grid; gap: 5px; margin-top: 6px; font-size: 13.5px; color: var(--muted); }
-  .bye input[type="email"] { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--fg); font: inherit; font-size: 14.5px; }
-  .bye textarea { width: 100%; box-sizing: border-box; min-height: 52px; height: 52px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--fg); font: inherit; font-size: 14.5px; resize: vertical; }
-  /* WHAT: the email + Send row stays at the bottom of the screen while the form is longer than it. WHY: Send was below the fold. */
-  .bye .row { display: flex; align-items: flex-end; gap: 12px; margin-top: 8px; position: sticky; bottom: 0; z-index: 1; padding: 10px 0; border-top: 1px solid var(--border); background: var(--surface); }
-  .bye .row .more { flex: 1; margin-top: 0; }
-  .bye .comeback { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: 15px; color: #4c615b; }
-  .bye .comeback .btn { font-size: 17px; padding: 14px 34px; }
-  .bye button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
-  .bye button.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-  .bye .help { font-size: 15px; line-height: 1.55; }
-  .bye .help b { display: block; margin: 6px 0 8px; font: 700 clamp(21px, 3vw, 26px)/1.25 var(--head); letter-spacing: -0.01em; }
-  .bye .help p { margin: 0 0 14px; color: #2f423c; font-size: 16px; }
-  .bye .help .acts { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-  .bye .help .acts a { font-weight: 600; font-size: 15px; }
-  .bye .thanks .help { padding-left: 16px; border-left: 3px solid var(--accent); margin-bottom: 22px; }
-  .bye .thanks .help b { font-size: 16px; margin: 0 0 4px; }
-  .bye .thanks .help p { font-size: 14.5px; color: var(--muted); margin-bottom: 8px; }
-  .bye .small { color: var(--faint); font-size: 12px; margin: 10px 0 0; line-height: 1.55; }
-  .bye .thanks, .bye .side-thanks { display: none; }
-  .bye .when-found { display: none; }
-  .bye.found .when-found { display: block; }
-  .bye.found span.when-found { display: inline; }
-  .bye.found .when-other { display: none; }
-  .bye .thanks .again { margin: 0; font-size: 14px; color: var(--muted); }
-  .bye .copied { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
-  .bye.done form, .bye.done .side-ask { display: none; }
-  .bye.done .thanks, .bye.done .side-thanks { display: block; }
-  /* Wide screens only: two columns of reasons and tighter spacing, so the whole survey fits one screen. */
-  @media (min-width: 900px) {
-    .bye { grid-template-columns: 1fr 1.7fr; max-width: 1120px; margin: 14px auto 8px; }
-    .bye .side { padding: 24px 28px; gap: 18px; }
-    .bye .ask { padding: 20px 28px 16px; }
-    .bye h2 { margin-bottom: 2px; }
-    .bye .sub { margin-bottom: 10px; }
-    .bye form { grid-template-columns: 1fr 1fr; gap: 8px 10px; }
-    .bye form > :not(.why) { grid-column: 1 / -1; }
-    .bye .why { padding: 8px 12px; min-height: 44px; box-sizing: border-box; }
-    .bye .more { margin-top: 2px; }
-    .bye .row { margin-top: 0; padding: 6px 0 0; }
-    .bye .small { margin-top: 0; }
+  /* Uninstall survey: header, two steps side by side, a bottom bar with the note and Send. The layout never moves when a reason changes. */
+  .bye { display: grid; max-width: 1080px; margin: 4px auto 0; }
+  .bye [hidden], .modal[hidden] { display: none !important; }
+  .bye h1 { margin: 0; padding-bottom: .08em; font: 700 34px/1.15 var(--head); letter-spacing: -.035em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* site.css and theme.css box every h2: reset them here */
+  .bye h2, .modal h2 { margin: 0; max-width: none; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; min-height: 0 !important; width: auto !important; font: 700 15px/1.3 var(--head); }
+  .bye .step h2 { font: 700 19px/1.2 var(--head); letter-spacing: -.02em; }
+
+  .hd { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; padding: 10px 0 4px; }
+  .hd p { margin: 0; color: var(--muted); font-size: 16px; }
+  .hl { background: linear-gradient(transparent 58%, var(--yellow) 58% 92%, transparent 92%) no-repeat; padding: 0 2px; color: #0c1714; font-weight: 600; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1.25fr; }
+  .c1 { display: grid; gap: 8px; align-content: start; padding: 14px 28px 16px 0; }
+  .c2 { display: grid; gap: 12px; align-content: start; padding: 14px 0 16px 28px; border-left: 1px solid rgba(10,70,110,.12); }
+  .bye .step { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; box-shadow: none; }
+  .step i { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: #fff; font: 700 13px/1 system-ui; font-style: normal; box-shadow: 0 6px 14px rgba(10,102,194,.28); }
+
+  /* Step 1: five equal choices */
+  .grp { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 4px 10px; min-height: 58px; padding: 9px 14px; border: 1px solid rgba(10,70,110,.12); border-radius: 16px; background: #fff; box-shadow: 0 2px 6px rgba(10,70,110,.05); color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
+  .grp:hover { border-color: rgba(10,102,194,.45); box-shadow: 0 10px 24px rgba(10,70,110,.12); }
+  .grp:focus-visible, .chip:focus-visible, .linkbtn:focus-visible, .bye a:focus-visible, .modal a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .grp[aria-pressed="true"] { border: 2px solid var(--blue); padding: 8px 13px; background: linear-gradient(135deg, rgba(5,118,66,.07), rgba(10,102,194,.09)); box-shadow: 0 12px 28px rgba(10,102,194,.18); }
+  .grp .ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, rgba(5,118,66,.12), rgba(10,102,194,.14)); font-size: 18px; }
+  .grp b { font: 700 15px/1.25 var(--head); letter-spacing: -.01em; }
+  .grp small { display: none; color: var(--muted); font-size: 12.5px; line-height: 1.25; }
+  .grp.minor { min-height: 46px; }
+
+  /* Step 2: reason buttons in a fixed grid, inside a zone of fixed height */
+  .zone { min-height: calc(3 * 44px + 2 * 10px); }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 44px; gap: 10px; }
+  .chip { display: flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1px solid rgba(10,70,110,.14); border-radius: 14px; background: #fff; box-shadow: 0 2px 6px rgba(10,70,110,.05); color: var(--fg); font: inherit; font-size: 14px; line-height: 1.2; text-align: left; cursor: pointer; }
+  .chip:hover { border-color: rgba(10,102,194,.45); }
+  .chip[aria-pressed="true"] { background: var(--grad); color: #fff; border-color: transparent; font-weight: 600; box-shadow: 0 8px 18px rgba(10,102,194,.28); }
+  .hint { margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* The quick-fix box: always there, always the same size and place */
+  .fix { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 236px; padding: 16px 20px; border: 1px solid rgba(10,70,110,.1); border-left: 0; border-radius: 18px; background: #fff; box-shadow: var(--lift); }
+  .fix::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 4px; background: var(--grad); }
+  .fix b { font: 700 17px/1.3 var(--head); letter-spacing: -.02em; }
+  .fix p { margin: 0; font-size: 14.5px; line-height: 1.5; color: #2f423c; }
+  .fix .acts { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: flex-start; margin-top: auto; padding-top: 6px; }
+  .fix .acts a { font-weight: 600; font-size: 14px; }
+  .fix .acts .btn { margin-left: auto; padding: 7px 18px; font-size: 13.5px; }
+  .shot { display: inline-flex; align-items: center; gap: 10px; justify-self: start; align-self: flex-start; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: #f5f8f7; font-size: 12.5px; color: #44574f; }
+  .fake-btn { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: #fff; border: 2px solid var(--yellow); font-weight: 700; font-size: 13.5px; color: #1d2b26; }
+
+  /* Bottom bar: note, email, Send. Stays at the bottom of the window. */
+  .foot { display: grid; gap: 8px; padding: 12px 0 10px; border-top: 1px solid rgba(10,70,110,.12); }
+  .frow { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; align-items: end; }
+  label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .bye textarea, .bye input[type="email"] { width: 100%; padding: 9px 12px; border: 1px solid rgba(10,70,110,.16); border-radius: 12px; background: #fbfdfc; color: var(--fg); font: inherit; font-size: 14.5px; }
+  .bye textarea { height: 44px; line-height: 1.3; overflow: hidden; resize: none; }
+  .bye textarea:focus, .bye input[type="email"]:focus { outline: 3px solid rgba(10,102,194,.25); border-color: var(--blue); }
+  .bye button.btn, .modal button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .bye button.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  .sendbtn { padding: 12px 30px; font-size: 16px; }
+  .small { margin: 0; color: var(--faint); font-size: 11.5px; line-height: 1.4; }
+
+  /* Review popup after Send, only for "I found a job" */
+  .modal { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px; background: rgba(15,25,20,.55); }
+  .modal .card { display: grid; gap: 12px; justify-items: start; width: 100%; max-width: 440px; padding: 26px; border-radius: 24px; background: #fff; box-shadow: var(--lift), 0 30px 80px rgba(0,0,0,.35); }
+  .modal .stars { font-size: 24px; letter-spacing: 2px; background: linear-gradient(90deg, #ffcf5c, #c98a00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .modal h2 { font-size: 21px; }
+  .modal p { margin: 0; color: var(--muted); font-size: 14px; }
+  .modal .note { font-size: 13px; }
+  .modal .btn { padding: 13px 24px; font-size: 16px; }
+  .linkbtn { padding: 0; border: 0; background: none; color: var(--blue); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+
+  /* Phone and narrow windows: one column */
+  @media (max-width: 820px) {
+    .bye { padding: 0 16px; }
+    .bye h1 { font-size: 28px; }
+    .cols { grid-template-columns: 1fr; }
+    .c1 { padding-right: 0; }
+    .c2 { padding-left: 0; border-left: 0; }
+    .zone, .fix { min-height: 0; }
+    .chips { grid-template-columns: 1fr; }
+    .frow { grid-template-columns: 1fr; }
   }
-  @media (min-width: 900px) {
-    .bye { grid-template-columns: 1fr 2fr; }
-    .bye .why { min-height: 38px; padding: 6px 12px; }
-    .bye form { gap: 6px 10px; }
+  /* Short laptop screens: a little tighter */
+  @media (max-height: 800px) and (min-width: 821px) { .fix { min-height: 226px; } }
+  /* Tall screens: roomier spacing, bigger type, the small grey lines under the choices */
+  @media (min-height: 820px) and (min-width: 821px) {
+    .bye h1 { font-size: 30px; }
+    .hd { padding-left: 36px; padding-right: 36px; }
+    .c1 { gap: 12px; padding-left: 36px; }
+    .c2 { gap: 18px; padding-right: 36px; }
+    .bye .step h2 { font-size: 16.5px; }
+    .grp { grid-template-columns: 32px 1fr; gap: 3px 14px; padding: 12px 18px; }
+    .grp[aria-pressed="true"] { padding: 11px 17px; }
+    .grp .ic { grid-row: 1 / 3; font-size: 22px; }
+    .grp small { display: block; font-size: 13px; }
+    .grp b { font-size: 16px; }
+    .grp.minor .ic { grid-row: auto; }
+    .grp.minor { min-height: 52px; }
+    .chip { font-size: 14.5px; padding: 6px 17px; }
+    .fix { gap: 12px; }
+    .fix b { font-size: 19px; }
+    .fix p { font-size: 15.5px; line-height: 1.55; }
+    .fix .acts .btn { padding: 10px 22px; font-size: 14.5px; }
+    .foot { gap: 12px; padding-left: 36px; padding-right: 36px; }
+    .frow { gap: 16px; }
+    .bye textarea { height: 52px; padding: 13px 14px; }
+    .bye input[type="email"] { padding: 13px 14px; }
+    .sendbtn { padding: 14px 36px; }
   }
-  /* Short laptop screens: a little less space everywhere. */
-  @media (min-width: 900px) and (max-height: 760px) {
-    .bye { margin-top: 8px; }
-    .bye .side { padding: 16px 22px; gap: 12px; }
-    .bye .side #intro { gap: 10px !important; }
-    .bye h1 { font-size: 26px; }
-    .bye .lead { font-size: 14px; line-height: 1.45; }
-    .bye .tips { padding-top: 10px; gap: 8px; font-size: 13px; line-height: 1.4; }
-    .bye .comeback { gap: 6px; font-size: 13.5px; }
-    .bye .comeback .btn { font-size: 15px; padding: 9px 24px; }
-    .bye .ask { padding: 14px 24px 12px; }
-    .bye .sub { margin-bottom: 8px; }
-    .bye .more { margin-top: 0; gap: 3px; }
-    .bye textarea { min-height: 40px; height: 40px; padding: 8px 12px; }
-    .bye input[type="email"] { padding: 8px 12px; }
-    .bye .small { line-height: 1.4; font-size: 11.5px; }
+
+  /* One form:  Step 3 is a card with the note, the email and, last of all, Send. */
+  .foot { gap: 12px; margin: 6px 0 22px; padding: 18px 24px 16px !important; border: 1px solid rgba(10,70,110,.1); border-radius: 18px; background: #fff; box-shadow: var(--lift); }
+  .endrow { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .endrow .small { flex: 1; }
+  .endrow .sendbtn { flex: none; padding: 14px 38px; font-size: 17px; }
+  @media (max-width: 820px) { .endrow { flex-direction: column; align-items: stretch; } .endrow .sendbtn { width: 100%; } .foot { padding: 16px !important; } }
+
+  /* No scrolling on desktop (window about 690px tall or more). Reason buttons in 3 columns (2 rows), tighter rows, smaller help box. */
+  @media (min-width: 821px) {
+    .bye .grp { min-height: 50px !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+    .bye .grp[aria-pressed="true"] { padding-top: 5px !important; padding-bottom: 5px !important; }
+    .grp small { display: none !important; }
+    .grp .ic { grid-row: auto !important; }
+    .grp.minor { min-height: 46px !important; }
+    .chips { grid-template-columns: repeat(3, 1fr) !important; grid-auto-rows: 44px; gap: 8px !important; }
+    .chip { padding: 4px 11px !important; font-size: 13.5px !important; }
+    .zone { min-height: calc(2 * 44px + 8px) !important; }
+    .fix { min-height: 208px !important; padding: 14px 20px !important; gap: 6px !important; }
+    .fix b { font-size: 17px !important; }
+    .fix p { font-size: 14.5px !important; line-height: 1.45 !important; }
+    .shot { padding: 4px 10px !important; }
+    .c1, .c2 { padding-top: 10px !important; padding-bottom: 10px !important; gap: 8px !important; }
+    .hd { padding-top: 4px !important; padding-bottom: 0 !important; }
+    .bye h1 { font-size: 30px !important; }
+    .foot { margin: 2px 0 14px !important; padding: 12px 24px 12px !important; gap: 8px !important; }
+    .bye textarea, .bye input[type="email"] { height: 40px !important; padding: 8px 12px !important; }
+    .endrow .sendbtn { padding: 11px 34px !important; }
   }
-  @media (min-width: 900px) and (min-height: 761px) { .bye h1 { font-size: 28px; } }
-  /* WHAT: on phones Send goes under the email box. WHY: the full-width button squeezed the box to a few letters. */
-  @media (max-width: 600px) { .bye .row { flex-direction: column; align-items: stretch; gap: 8px; } }
+  @media (prefers-reduced-motion: no-preference) { .grp, .chip { transition: border-color .12s, box-shadow .12s; } }
 </style>
+<!-- Google tag (gtag.js): no page view here; no typed text is sent to Analytics. -->
 <!-- Google tag (gtag.js): no page view here; no typed text is sent to Analytics. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4STR109LDN"></script>
 <script src="analytics.js" data-no-pageview></script>
@@ -114,69 +168,71 @@
 </header>
 
 <main id="main" class="wrap">
-  <section class="bye" id="bye">
-    <aside class="side">
-      <div class="side-ask">
-        <div id="intro" style="display:grid;gap:18px">
-          <h1>Sorry to see you go.</h1>
-          <p class="lead">Your answer tells us what to fix next. It takes one click, and every answer is read.</p>
-          <div class="tips">
-            <div class="kicker">Before you go, things people miss</div>
-            <div><b>★ Newest jobs</b><br>On LinkedIn’s new AI search it shows your search newest first.</div>
-            <div><b>“Jobs hidden · Show them”</b><br>Click it in the bar to see exactly what was filtered out.</div>
-            <div><b>Job Radar settings</b><br>Choose how often it checks and whether it makes a sound.</div>
+  <form class="bye" id="bye" novalidate>
+    <div class="hd">
+      <h1>Sorry to see you go.</h1>
+      <p class="lead"><span class="hl">Two clicks</span> tell us what to fix next. Every answer is read.</p>
+    </div>
+
+    <div class="cols">
+      <div class="c1" role="group" aria-label="Main reason">
+        <div class="step"><i aria-hidden="true">1</i><h2>Why did you remove it?</h2></div>
+        <button class="grp" type="button" data-grp="job" aria-pressed="false"><span class="ic" aria-hidden="true">🎉</span><b>I found a job</b><small>EarlyApply did its work</small></button>
+        <button class="grp" type="button" data-grp="want" aria-pressed="false"><span class="ic" aria-hidden="true">🔍</span><b>It didn’t do what I wanted</b><small>Search, sorting, filters, features</small></button>
+        <button class="grp" type="button" data-grp="trouble" aria-pressed="false"><span class="ic" aria-hidden="true">⚠️</span><b>Something broke or got in the way</b><small>Alerts, speed, LinkedIn page</small></button>
+        <button class="grp" type="button" data-grp="try" aria-pressed="false"><span class="ic" aria-hidden="true">👋</span><b>Just trying / not looking now</b><small>No problem with it</small></button>
+        <button class="grp minor" type="button" data-grp="else" aria-pressed="false"><span class="ic" aria-hidden="true">💬</span><b>Something else</b></button>
+      </div>
+
+      <div class="c2">
+        <div class="step"><i aria-hidden="true">2</i><h2 id="q">Then pick the closest</h2></div>
+        <div class="zone">
+          <div class="chips" id="chips" role="group" aria-labelledby="q"></div>
+          <p class="hint" id="hint">Pick a reason on the left first.</p>
+        </div>
+
+        <div class="fix" id="fix" aria-live="polite">
+          <b id="fxHead"></b>
+          <p id="fxText"></p>
+          <div class="shot" id="fxPic" hidden><span class="fake-btn">★ Newest jobs</span> above your results</div>
+          <div class="acts">
+            <a id="fxGuide" href="how-to-use-earlyapply?from=bye" hidden></a>
+            <a id="fxMail" href="#" target="_blank" rel="noopener" hidden></a>
+            <a class="btn btn--primary" id="fxAdd" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add it again</a>
           </div>
         </div>
-        <div class="help" id="help" hidden></div>
-      </div>
-      <div class="side-thanks">
-        <h1 class="when-other">Thank you.</h1>
-        <h1 class="when-found">Congratulations on the new job!</h1>
-        <p class="lead" style="margin-top:18px">Your answer helps us make EarlyApply better.<span class="when-other"> If you left an email, we will write back.</span><span class="when-found"> We built EarlyApply for people like you, and we are glad it helped.</span></p>
-      </div>
-      <div class="comeback">Changed your mind?<a class="btn btn--primary" data-store href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo">Add it again</a></div>
-    </aside>
-
-    <div class="ask">
-    <form id="form" novalidate>
-      <h2>What was the main reason you removed it?</h2>
-      <p class="sub">One click is enough.</p>
-      <label class="why"><input type="radio" name="why" value="I found a job"> I found a job</label>
-      <label class="why"><input type="radio" name="why" value="I'm not looking for a job right now"> I'm not looking for a job right now</label>
-      <label class="why"><input type="radio" name="why" value="Promoted / reposted jobs still showed"> Promoted / reposted jobs still showed</label>
-      <label class="why"><input type="radio" name="why" value="It hid jobs I wanted to see"> It hid jobs I wanted to see</label>
-      <label class="why"><input type="radio" name="why" value="It didn't work on LinkedIn's new AI search"> It didn't work on LinkedIn's new AI search</label>
-      <label class="why"><input type="radio" name="why" value="Job Radar alerts didn't come"> Job Radar alerts didn't come</label>
-      <label class="why"><input type="radio" name="why" value="Job Radar alerts were too many or too loud"> Job Radar alerts were too many or too loud</label>
-      <label class="why"><input type="radio" name="why" value="It slowed down or broke LinkedIn"> It slowed down or broke LinkedIn</label>
-      <label class="why"><input type="radio" name="why" value="I didn't see what it does"> I didn't see what it does</label>
-      <label class="why"><input type="radio" name="why" value="I thought it would apply for me"> I thought it would apply for me</label>
-      <label class="why"><input type="radio" name="why" value="It's missing a feature I need"> It's missing a feature I need</label>
-      <label class="why"><input type="radio" name="why" value="I was only trying it"> I was only trying it</label>
-      <label class="why"><input type="radio" name="why" value="Something else"> Something else</label>
-      <label class="more">Anything to add? (optional)
-        <textarea id="more" maxlength="500" placeholder="Found a job? Tell us how. Something missing or broken? Tell us that too."></textarea>
-      </label>
-      <div class="row">
-      <label class="more" id="mailbox" hidden>Email, only if you want a reply (optional)
-        <input type="email" id="mail" maxlength="120" autocomplete="email" placeholder="you@example.com">
-      </label>
-        <button class="btn btn--primary" id="send" type="submit" disabled>Send</button>
-      </div>
-      <p class="small">Sends only the reason you pick, the text you type, your extension version and browser name (Chrome or Edge), and your email only if you add it (used only to reply). If you close this page after picking a reason, only the reason is still saved (with the version and browser name). Your text and email are saved only when you press Send. <a href="privacy">Privacy</a> · Need help? <a href="https://mail.google.com/mail/?view=cm&fs=1&to=connect.earlyapply@gmail.com" target="_blank" rel="noopener">connect.earlyapply@gmail.com</a></p>
-    </form>
-
-    <div class="thanks" id="thanks" role="status">
-      <div class="help" id="help2" hidden></div>
-      <div class="when-found">
-        <p class="sub">If EarlyApply helped, a short honest review would mean a lot. It helps other job seekers find it.</p>
-        <a class="btn btn--primary" id="review" href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo/reviews" target="_blank" rel="noopener">Copy my text and write a review</a>
-        <p class="copied" id="copied" hidden>Your text is copied. Paste it in the review box.</p>
       </div>
     </div>
+
+    <div class="foot">
+      <div class="step"><i aria-hidden="true">3</i><h2>Add a note if you like, then send</h2></div>
+      <div class="frow">
+        <label class="f"><span id="noteLabel">Anything to add? (optional)</span>
+          <textarea id="more" maxlength="500" placeholder="One line is enough."></textarea>
+        </label>
+        <label class="f" id="mailbox" hidden>Email, only if you want a reply (optional)
+          <input type="email" id="mail" maxlength="120" autocomplete="email" placeholder="you@example.com">
+        </label>
+      </div>
+      <div class="endrow">
+        <p class="small">Sends only what you pick, the text you type, your extension version and browser name (Chrome or Edge), and your email only if you add it (used only to reply). If you close this page after picking a reason, only the reason is still saved. Your text and email are saved only when you press Send. <a href="privacy">Privacy</a> · Need help? <a href="https://mail.google.com/mail/?view=cm&fs=1&to=connect.earlyapply@gmail.com" target="_blank" rel="noopener">connect.earlyapply@gmail.com</a></p>
+        <button class="btn btn--primary sendbtn" id="send" type="submit" disabled>Send my answer</button>
+      </div>
     </div>
-  </section>
+  </form>
 </main>
+
+<div class="modal" id="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="stars" aria-hidden="true">★★★★★</div>
+    <h2 id="mt">Thank you, and congratulations!</h2>
+    <p>Your answer is saved. One more thing: a short, honest review helps the next job seeker find EarlyApply.</p>
+    <a class="btn btn--primary" id="review" href="https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo/reviews" target="_blank" rel="noopener">Write a review on the Chrome Web Store</a>
+    <p class="note" id="reviewNote">Opens in a new tab. Any stars: your honest opinion.</p>
+    <p class="note" id="copied" hidden>Your note is copied. Paste it in the review box.</p>
+    <button class="linkbtn" type="button" id="noThanks">No thanks</button>
+  </div>
+</div>
 
 <footer class="bottom">
   <div class="bottom__w">
@@ -209,131 +265,212 @@
 
 <script>
   (function () {
-    // Google Form that collects the answers (public, no sign-in). The field ids match the form.
+      // Google Form that collects the answers (public, no sign-in). The field ids match the form.
     var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSem0dhIjff3qI8feI5t2SMlB7jjfpkWL96pxN2qRAvAjslKyA/formResponse';
+    var E_REASON = 'entry.1864451872', E_NOTE = 'entry.87981366', E_VERSION = 'entry.1393908508', E_EMAIL = 'entry.165881477';
+    var MAIL = 'connect.earlyapply@gmail.com';
+    var CHROME_STORE = 'https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo';
+    var EDGE_STORE = 'https://microsoftedge.microsoft.com/addons/detail/hnjfgommfnihplmlicjdfkheokdmnnep';
     var version = (new URLSearchParams(location.search).get('v') || '').replace(/[^0-9.]/g, '').slice(0, 20);
-    var form = document.getElementById('form');
-    var send = document.getElementById('send');
-    var sent = false;
-    // Optional email: set this to the Google Form field id ("entry.123...") once the Form has an email question. Empty = the box stays hidden.
-    var EMAIL_ENTRY = 'entry.165881477';
-    if (EMAIL_ENTRY) document.getElementById('mailbox').hidden = false;
-    // Browser name added to the version (so one Form column shows which release and which browser).
-    var browser = /\sEdg\//.test(navigator.userAgent) ? 'Edge' : 'Chrome';
+    var isEdge = /\sEdg\//.test(navigator.userAgent);
+    var browser = isEdge ? 'Edge' : 'Chrome';
     var versionBrowser = (version || 'unknown') + ' ' + browser;
+    var form = document.getElementById('bye');
+    var sends = document.querySelectorAll('.sendbtn');
+    // WHAT: turns both Send buttons (one under the quick fix, one for phones) on or off and sets their text. WHY: they must always agree.
+    function setSend(disabled, text) { sends.forEach(function (b) { b.disabled = disabled; if (text) b.textContent = text; }); }
+    var sent = false, pageHidden = false, savedText = '';
+    var group = '', chip = null;
+
+    document.getElementById('mailbox').hidden = false;
     // One event per leaver (version only, no personal data), so uninstalls are counted as churn, not as visits.
     if (typeof gtag === 'function') gtag('event', 'extension_uninstalled', { version: version || 'unknown' });
-    var pageHidden = false;
-    var savedText = '';
 
-    function reason() {
-      var picked = form.querySelector('input[name="why"]:checked');
-      return picked ? picked.value : '';
-    }
+    var G1 = 'linkedin-classic-job-search?from=bye', G1T = 'Guide: get classic search back';
+    var G2 = 'how-to-use-earlyapply?from=bye', G2T = 'Read the guide: how to use EarlyApply';
 
-
-    // Per-reason help: a short answer and a ready-made email (subject and body filled in) so the person only presses Send.
-    var MAIL = 'connect.earlyapply@gmail.com';
-    var GUIDE = 'how-to-use-earlyapply?from=bye';
-    var HELP = {
-      'Promoted / reposted jobs still showed': {
-        head: 'On LinkedIn’s new AI search, these are hidden only after you open them.', text: 'Classic job search hides them straight away. If a job still slipped through, tell us which one.', guide: 'Guide: get classic search back', guideHref: 'linkedin-classic-job-search?from=bye', mail: 'Email us the job',
-        subject: 'EarlyApply: a promoted or reposted job still showed',
-        body: 'Hi,\n\nA promoted or reposted job was not hidden.\n\nJob title:\nCompany:\nMy search (keywords and location):\nBrowser (Chrome or Edge):\n\nThanks'
-      },
-      'It hid jobs I wanted to see': {
-        head: 'Click “jobs hidden · Show them” in the bar to see what was hidden.', text: 'Then turn off the filter you don’t want (promoted, reposted, agencies, blocked companies or words).', mail: 'Tell us what was hidden',
-        subject: 'EarlyApply: it hid jobs I wanted',
-        body: 'Hi,\n\nA job I wanted was hidden.\n\nJob title:\nCompany:\nWhich filter hid it (if you know):\n\nThanks'
-      },
-      "It didn't work on LinkedIn's new AI search": {
-        head: 'LinkedIn’s AI search can’t sort by date.', text: 'Click ★ Newest jobs to see your search newest first. For every filter, use the classic job search.', guide: 'Guide: get classic search back', guideHref: 'linkedin-classic-job-search?from=bye', mail: 'Tell us what did not work',
-        subject: 'EarlyApply: it did not work on the new AI search',
-        body: 'Hi,\n\nWhat I expected on the AI search:\n\nWhat happened:\n\nBrowser (Chrome or Edge):\n\nThanks'
-      },
-      "Job Radar alerts didn't come": {
-        head: 'Most often Windows is blocking Chrome alerts.', text: 'Turn on Google Chrome in Settings > Notifications. Then try again. Still nothing? Email us.', mail: 'Still no alerts? Email us',
-        subject: 'EarlyApply: Job Radar alerts did not come',
-        body: 'Hi,\n\nJob Radar alerts did not come.\n\nComputer (Windows or Mac):\nBrowser (Chrome or Edge):\nDo other Chrome sites show notifications on this computer? (yes or no):\nMy search (keywords and location):\n\nThanks'
-      },
-      'Job Radar alerts were too many or too loud': {
-        head: 'You can calm them down in the Job Radar panel.', text: 'Check less often (up to every 60 minutes), turn off the sound, or turn off pop-up alerts.', mail: 'Tell us what was too much',
-        subject: 'EarlyApply: Job Radar alerts were too many or too loud',
-        body: 'Hi,\n\nWhat was too much (how often, or the sound):\n\nMy search (keywords and location):\n\nThanks'
-      },
-      'It slowed down or broke LinkedIn': {
-        head: 'Sorry, that should not happen.', text: 'Reload the LinkedIn tab (Ctrl+R) and update EarlyApply in chrome://extensions. Still broken? Tell us what you see.', mail: 'Email us what broke',
-        subject: 'EarlyApply: it slowed down or broke LinkedIn',
-        body: 'Hi,\n\nWhat was slow or broken:\n\nBrowser (Chrome or Edge):\nComputer (Windows or Mac):\nMy search (keywords and location):\n\nThanks'
-      },
-      "I didn't see what it does": {
-        head: 'It adds a small bar above your LinkedIn job list.', text: 'It hides old, promoted and repeated jobs and alerts you to new ones. The guide shows every feature, with screenshots.', guide: 'Read the guide: how to use EarlyApply', guideHref: 'how-to-use-earlyapply?from=bye', mail: 'Tell us what was unclear',
-        subject: 'EarlyApply: I could not tell what it does',
-        body: 'Hi,\n\nWhat I expected EarlyApply to do:\n\nWhat I saw after installing it:\n\nThanks'
-      },
-      "I'm not looking for a job right now": {
-        head: 'Thanks for trying EarlyApply.', text: 'Good luck with what comes next. If you want to tell us anything, we’re happy to read it.', mail: 'Write an email',
-        subject: 'EarlyApply feedback',
-        body: 'Hi,\n\nWhat I want to tell you:\n\nThanks'
-      },
-      'I thought it would apply for me': {
-        head: 'EarlyApply doesn’t apply for you, and that’s on purpose.', text: 'It helps you see new jobs early, so you can apply yourself. The guide shows what it does.', guide: 'Read the guide: how to use EarlyApply', guideHref: 'how-to-use-earlyapply?from=bye', mail: 'Tell us what you expected',
-        subject: 'EarlyApply: I thought it would apply for me',
-        body: 'Hi,\n\nWhat I expected EarlyApply to do:\n\nWhere I got that idea:\n\nThanks'
-      },
-      "It's missing a feature I need": {
-        head: 'Which feature do you need?', text: 'Write it in the box below, or email us.', mail: 'Tell us the feature',
-        subject: 'EarlyApply: a feature I need',
-        body: 'Hi,\n\nThe feature I need:\n\nThanks'
-      },
-      'I was only trying it': {
-        head: 'Thanks for trying it.', text: 'If anything was unclear or missing, we’d like to know.', mail: 'Write an email',
-        subject: 'EarlyApply feedback',
-        body: 'Hi,\n\nWhat was unclear or missing:\n\nThanks'
-      },
-      'Something else': {
-        head: 'Tell us more in the box below, or email us.', text: 'We reply to every email.', mail: 'Write an email',
-        subject: 'EarlyApply feedback',
-        body: 'Hi,\n\nWhat happened, or what is missing:\n\nThanks'
-      }
+    // The five main choices. `tag` is put at the start of the note when only the choice (no reason button) was picked.
+    var GROUPS = {
+      job: { reason: 'I found a job', note: 'How did EarlyApply help? (optional)' },
+      want: { q: 'What was missing?', tag: 'It didn’t do what I wanted' },
+      trouble: { q: 'What happened?', tag: 'Something broke or got in the way' },
+      try: { q: 'Which is closer?', tag: 'Just trying / not looking now' },
+      else: { q: 'Which is closest?', tag: '' }
     };
 
-    // Builds the help box (text plus buttons) for the picked reason into `box`; hides it when there is none.
-    function fillHelp(box) {
-      var h = HELP[reason()];
-      box.textContent = '';
-      box.hidden = !h;
-      if (!h) return;
-      var b = document.createElement('b');
-      b.textContent = h.head;
-      var p = document.createElement('p');
-      p.textContent = h.text;
-      var acts = document.createElement('div');
-      acts.className = 'acts';
-      if (h.guide) {
-        var g = document.createElement('a');
-        g.className = 'btn btn--primary btn--small';
-        g.href = h.guideHref || GUIDE;
-        g.textContent = h.guide;
-        acts.append(g);
-      }
-      var m = document.createElement('a');
-      m.className = 'btn btn--small' + (h.guide ? '' : ' btn--primary');
-      var body = h.body + (version ? '\n\nEarlyApply version: ' + version : '');
-      m.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(MAIL) + '&su=' + encodeURIComponent(h.subject) + '&body=' + encodeURIComponent(body);
-      m.target = '_blank';
-      m.rel = 'noopener';
-      m.textContent = h.mail;
-      acts.append(m);
-      box.append(b, p, acts);
+    // Reason buttons. `reason` is the EXACT text the Google Form already has (a new text would be lost). `tag` goes at the start of the note
+    // for the new "Something else" buttons, so no change in the Form is needed. head/text/guide/mail/subject/body = the quick fix shown.
+    var CHIPS = {
+      want: [
+        { label: 'Didn’t work on LinkedIn’s new AI search', reason: "It didn't work on LinkedIn's new AI search", pic: true,
+          head: 'LinkedIn’s AI search can’t sort by date.', text: 'Click ★ Newest jobs to see your search newest first. For every filter, use the classic job search.', guide: G1T, guideHref: G1, mail: 'Tell us what did not work',
+          subject: 'EarlyApply: it did not work on the new AI search', body: 'Hi,\n\nWhat I expected on the AI search:\n\nWhat happened:\n\nBrowser (Chrome or Edge):\n\nThanks' },
+        { label: 'Promoted / reposted jobs still showed', reason: 'Promoted / reposted jobs still showed',
+          head: 'On LinkedIn’s new AI search, these are hidden only after you open them.', text: 'Classic job search hides them straight away. If a job still slipped through, tell us which one.', guide: G1T, guideHref: G1, mail: 'Email us the job',
+          subject: 'EarlyApply: a promoted or reposted job still showed', body: 'Hi,\n\nA promoted or reposted job was not hidden.\n\nJob title:\nCompany:\nMy search (keywords and location):\nBrowser (Chrome or Edge):\n\nThanks' },
+        { label: 'It hid jobs I wanted to see', reason: 'It hid jobs I wanted to see',
+          head: 'Click “jobs hidden · Show them” in the bar to see what was hidden.', text: 'Then turn off the filter you don’t want (promoted, reposted, agencies, blocked companies or words).', mail: 'Tell us what was hidden',
+          subject: 'EarlyApply: it hid jobs I wanted', body: 'Hi,\n\nA job I wanted was hidden.\n\nJob title:\nCompany:\nWhich filter hid it (if you know):\n\nThanks' },
+        { label: 'I thought it would apply for me', reason: 'I thought it would apply for me',
+          head: 'EarlyApply doesn’t apply for you, and that’s on purpose.', text: 'It helps you see new jobs early, so you can apply yourself. The guide shows what it does.', guide: G2T, guideHref: G2, mail: 'Tell us what you expected',
+          subject: 'EarlyApply: I thought it would apply for me', body: 'Hi,\n\nWhat I expected EarlyApply to do:\n\nWhere I got that idea:\n\nThanks' },
+        { label: 'I didn’t see what it does', reason: "I didn't see what it does",
+          head: 'It adds a small bar above your LinkedIn job list.', text: 'It hides old, promoted and repeated jobs and alerts you to new ones. The guide shows every feature, with screenshots.', guide: G2T, guideHref: G2, mail: 'Tell us what was unclear',
+          subject: 'EarlyApply: I could not tell what it does', body: 'Hi,\n\nWhat I expected EarlyApply to do:\n\nWhat I saw after installing it:\n\nThanks' },
+        { label: 'Missing a feature I need', reason: "It's missing a feature I need",
+          head: 'Which feature do you need?', text: 'Write it in the box below, or email us.', mail: 'Tell us the feature',
+          subject: 'EarlyApply: a feature I need', body: 'Hi,\n\nThe feature I need:\n\nThanks' }
+      ],
+      trouble: [
+        { label: 'Job Radar alerts didn’t come', reason: "Job Radar alerts didn't come",
+          head: 'Most often Windows is blocking Chrome alerts.', text: 'Turn on Google Chrome in Settings > Notifications. Then try again. Still nothing? Email us.', mail: 'Still no alerts? Email us',
+          subject: 'EarlyApply: Job Radar alerts did not come', body: 'Hi,\n\nJob Radar alerts did not come.\n\nComputer (Windows or Mac):\nBrowser (Chrome or Edge):\nDo other Chrome sites show notifications on this computer? (yes or no):\nMy search (keywords and location):\n\nThanks' },
+        { label: 'Alerts were too many or too loud', reason: 'Job Radar alerts were too many or too loud',
+          head: 'You can calm them down in the Job Radar panel.', text: 'Check less often (up to every 60 minutes), turn off the sound, or turn off pop-up alerts.', mail: 'Tell us what was too much',
+          subject: 'EarlyApply: Job Radar alerts were too many or too loud', body: 'Hi,\n\nWhat was too much (how often, or the sound):\n\nMy search (keywords and location):\n\nThanks' },
+        { label: 'It slowed down or broke LinkedIn', reason: 'It slowed down or broke LinkedIn',
+          head: 'Sorry, that should not happen.', text: 'Reload the LinkedIn tab (Ctrl+R) and update EarlyApply in chrome://extensions. Still broken? Tell us what you see.', mail: 'Email us what broke',
+          subject: 'EarlyApply: it slowed down or broke LinkedIn', body: 'Hi,\n\nWhat was slow or broken:\n\nBrowser (Chrome or Edge):\nComputer (Windows or Mac):\nMy search (keywords and location):\n\nThanks' }
+      ],
+      try: [
+        { label: 'I was only trying it', reason: 'I was only trying it',
+          head: 'Thanks for trying it.', text: 'If anything was unclear or missing, we’d like to know.', mail: 'Write an email',
+          subject: 'EarlyApply feedback', body: 'Hi,\n\nWhat was unclear or missing:\n\nThanks' },
+        { label: 'I’m not looking for a job right now', reason: "I'm not looking for a job right now",
+          head: 'Thanks for trying EarlyApply.', text: 'Good luck with what comes next. If you want to tell us anything, we’re happy to read it.', mail: 'Write an email',
+          subject: 'EarlyApply feedback', body: 'Hi,\n\nWhat I want to tell you:\n\nThanks' }
+      ],
+      else: [
+        { label: 'Too hard to understand', reason: 'Something else', tag: 'Too hard to understand',
+          head: 'Sorry it was not clear.', text: 'The guide shows every feature, with screenshots.', guide: G2T, guideHref: G2, mail: 'Tell us what was unclear',
+          subject: 'EarlyApply: it was hard to understand', body: 'Hi,\n\nWhat was hard to understand:\n\nThanks' },
+        { label: 'I use another tool', reason: 'Something else', tag: 'I use another tool',
+          head: 'Thanks for telling us.', text: 'Which tool, and what does it do better? We read every answer.', mail: 'Tell us which tool',
+          subject: 'EarlyApply: I use another tool', body: 'Hi,\n\nThe tool I use:\n\nWhat it does better:\n\nThanks' },
+        { label: 'Privacy worry', reason: 'Something else', tag: 'Privacy worry',
+          head: 'Your search goes only to LinkedIn.', text: 'The free filters and alerts send nothing to us. The privacy page lists exactly what is saved on your computer.', guide: 'Read the privacy page', guideHref: 'privacy', mail: 'Ask us a question',
+          subject: 'EarlyApply: a privacy question', body: 'Hi,\n\nMy question:\n\nThanks' },
+        { label: 'I didn’t notice any change', reason: 'Something else', tag: 'I didn’t notice any change',
+          head: 'It adds a small bar above your LinkedIn job list.', text: 'Look for ★ Newest jobs and the “jobs hidden” note. The guide shows where.', guide: G2T, guideHref: G2, mail: 'Tell us what you saw',
+          subject: 'EarlyApply: I did not notice any change', body: 'Hi,\n\nWhat I expected to see:\n\nWhat I saw:\n\nThanks' },
+        { label: 'Other (type below)', reason: 'Something else', tag: '',
+          head: 'Tell us more in the box below, or email us.', text: 'We reply to every email.', mail: 'Write an email',
+          subject: 'EarlyApply feedback', body: 'Hi,\n\nWhat happened, or what is missing:\n\nThanks' }
+      ]
+    };
+
+    // Shown before a reason button is picked.
+    var TIPS = { head: 'Before you go: two things people miss', text: '★ Newest jobs: on LinkedIn’s new AI search it shows your search newest first. “Jobs hidden · Show them”: click it in the bar to see what was filtered out.', mail: 'Write an email', subject: 'EarlyApply feedback', body: 'Hi,\n\nWhat I want to tell you:\n\nThanks' };
+    var JOB = { head: 'Congratulations on the new job!', text: 'We built EarlyApply for people like you, and we are glad it helped.' };
+    var THANKS = { head: 'Thank you.', text: 'Your answer is saved. If you left an email, we will write back.' };
+
+    // WHAT: the reason text saved in the Google Form. WHY: it must be one of the Form's own choices; a choice made without a reason button is saved as "Something else".
+    function reason() {
+      if (group === 'job') return 'I found a job';
+      if (chip) return chip.reason;
+      return group ? 'Something else' : '';
     }
 
-    // A reason click is counted in Google Analytics at once (the reason and the version only, no text).
-    form.addEventListener('change', function () {
-      send.disabled = !reason();
-      fillHelp(document.getElementById('help'));
-      document.getElementById('intro').hidden = !document.getElementById('help').hidden;
-      if (reason() && typeof gtag === 'function') gtag('event', 'uninstall_reason', { reason: reason(), version: version || 'unknown' });
+    // WHAT: the first words of the note for answers saved as "Something else". WHY: this keeps the new buttons countable without changing the Form.
+    function noteTag() {
+      if (group === 'job') return '';
+      if (chip) return chip.tag || '';
+      return GROUPS[group] ? GROUPS[group].tag : '';
+    }
+
+    // WHAT: puts one help text into the fix box (heading, text, optional picture, guide link, prefilled email, "Add it again"). WHY: one fixed place for help, so the layout never jumps.
+    function setFix(h, showAdd) {
+      document.getElementById('fxHead').textContent = h.head;
+      document.getElementById('fxText').textContent = h.text;
+      document.getElementById('fxPic').hidden = !h.pic;
+      var g = document.getElementById('fxGuide');
+      g.hidden = !h.guide;
+      g.textContent = h.guide || '';
+      if (h.guide) g.href = h.guideHref;
+      var m = document.getElementById('fxMail');
+      m.hidden = !h.mail;
+      m.textContent = h.mail || '';
+      if (h.mail) {
+        var body = h.body + (version ? '\n\nEarlyApply version: ' + version : '');
+        m.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(MAIL) + '&su=' + encodeURIComponent(h.subject) + '&body=' + encodeURIComponent(body);
+      }
+      document.getElementById('fxAdd').hidden = !showAdd;
+    }
+
+    // WHAT: counts a picked reason in Google Analytics at once (the reason and the version only, no text).
+    function countReason() {
+      if (typeof gtag === 'function') gtag('event', 'uninstall_reason', { reason: reason(), version: version || 'unknown' });
+    }
+
+    // WHAT: marks a main choice and lists its reason buttons. WHY: step 2 gives the exact reason in one more click.
+    function pickGroup(g) {
+      if (sent) return;
+      group = g;
+      chip = null;
+      document.querySelectorAll('.grp').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.grp === g)); });
+      var chips = document.getElementById('chips');
+      chips.textContent = '';
+      var hint = document.getElementById('hint');
+      document.getElementById('noteLabel').textContent = g === 'job' ? GROUPS.job.note : 'Anything to add? (optional)';
+      setSend(false);
+      if (g === 'job') {
+        document.getElementById('q').textContent = 'Nothing more to pick';
+        hint.hidden = false;
+        hint.textContent = 'Tell us how it helped below, then press Send.';
+        setFix(JOB, false);
+        countReason();
+        return;
+      }
+      document.getElementById('q').textContent = GROUPS[g].q;
+      hint.hidden = true;
+      CHIPS[g].forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = c.label;
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () { pickChip(c, b); });
+        chips.appendChild(b);
+      });
+      setFix(TIPS, true);
+    }
+
+    // WHAT: marks one reason button and shows its quick fix. WHY: the person gets help at once, before Send.
+    function pickChip(c, button) {
+      if (sent) return;
+      chip = c;
+      document.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === button)); });
+      setFix(c, true);
+      countReason();
+    }
+
+    document.querySelectorAll('.grp').forEach(function (b) { b.addEventListener('click', function () { pickGroup(b.dataset.grp); }); });
+
+    // The review popup: moves focus in, keeps Tab inside, closes with Esc or "No thanks".
+    var modal = document.getElementById('modal');
+    var review = document.getElementById('review');
+    function openModal() {
+      review.textContent = 'Write a review on the ' + (isEdge ? 'Microsoft Edge Add-ons store' : 'Chrome Web Store');
+      document.getElementById('reviewNote').textContent = savedText
+        ? 'Opens in a new tab (your note is copied, so you can paste it). Any stars: your honest opinion.'
+        : 'Opens in a new tab. Any stars: your honest opinion.';
+      modal.hidden = false;
+      review.focus();
+    }
+    function closeModal() {
+      modal.hidden = true;
+      document.getElementById('send').focus();
+    }
+    document.getElementById('noThanks').addEventListener('click', closeModal);
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Tab') {
+        var items = [review, document.getElementById('noThanks')];
+        var at = items.indexOf(document.activeElement);
+        if (e.shiftKey && at <= 0) { items[items.length - 1].focus(); e.preventDefault(); }
+        else if (!e.shiftKey && at === items.length - 1) { items[0].focus(); e.preventDefault(); }
+      }
     });
 
     // Send posts the reason, the optional text and the version to the Google Form (answers cannot be read back here).
@@ -343,20 +480,28 @@
       sent = true;
       // The final reason, once, on Send (reason and version only). WHY: 'uninstall_reason' counts every change of choice.
       if (typeof gtag === 'function') gtag('event', 'uninstall_survey_sent', { reason: reason(), version: version || 'unknown' });
+      var typed = document.getElementById('more').value.trim();
+      var tag = noteTag();
+      var note = (tag ? tag + (typed ? ': ' + typed : '') : typed).slice(0, 500);
       var body = new URLSearchParams();
-      body.set('entry.1864451872', reason());
-      body.set('entry.87981366', document.getElementById('more').value.slice(0, 500));
-      body.set('entry.1393908508', versionBrowser);
-      if (EMAIL_ENTRY) body.set(EMAIL_ENTRY, document.getElementById('mail').value.trim().slice(0, 120));
+      body.set(E_REASON, reason());
+      body.set(E_NOTE, note);
+      body.set(E_VERSION, versionBrowser);
+      body.set(E_EMAIL, document.getElementById('mail').value.trim().slice(0, 120));
       fetch(FORM, { method: 'POST', mode: 'no-cors', body: body }).catch(function () {});
-      var page = document.getElementById('bye');
+      form.classList.add('done');
+      form.querySelectorAll('.grp, .chip, textarea, input').forEach(function (el) { el.disabled = true; });
+      setSend(true, 'Sent');
+      document.getElementById('q').textContent = 'Saved';
+      document.getElementById('hint').hidden = true;
       if (reason() === 'I found a job') {
-        page.classList.add('found');
-        savedText = document.getElementById('more').value.trim();
-        if (!savedText) document.getElementById('review').textContent = 'Write a review';
+        form.classList.add('found');
+        savedText = typed;
+        setFix(JOB, false);
+        openModal();
+      } else {
+        setFix(THANKS, true);
       }
-      if (reason() !== 'I found a job') fillHelp(document.getElementById('help2'));
-      page.classList.add('done');
     });
 
     // If the tab is closed after a reason is picked but before Send, the reason alone is still saved (once).
@@ -365,24 +510,25 @@
       if (sent || pageHidden || !reason()) return;
       pageHidden = true;
       var b = new URLSearchParams();
-      b.set('entry.1864451872', reason());
-      b.set('entry.87981366', '(reason only, Send not pressed)');
-      b.set('entry.1393908508', versionBrowser);
+      b.set(E_REASON, reason());
+      b.set(E_NOTE, '(reason only, Send not pressed)' + (noteTag() ? ' ' + noteTag() : ''));
+      b.set(E_VERSION, versionBrowser);
       fetch(FORM, { method: 'POST', mode: 'no-cors', body: b, keepalive: true }).catch(function () {});
     }
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveUnsent(); });
     window.addEventListener('pagehide', saveUnsent);
 
     // Review button: copies what they wrote (so they only paste it in the store), then the store page opens.
-    var review = document.getElementById('review');
     review.addEventListener('click', function () {
       if (!savedText || !navigator.clipboard) return;
       navigator.clipboard.writeText(savedText).then(function () { document.getElementById('copied').hidden = false; }).catch(function () {});
     });
-    // In Microsoft Edge: the review button goes to the Edge Add-ons store too.
-    if (/\sEdg\//.test(navigator.userAgent)) review.href = 'https://microsoftedge.microsoft.com/addons/detail/hnjfgommfnihplmlicjdfkheokdmnnep';
-    // In Microsoft Edge: the store button goes to the Edge Add-ons store.
-    if (/\sEdg\//.test(navigator.userAgent)) document.querySelectorAll('[data-store]').forEach(function (a) { a.href = 'https://microsoftedge.microsoft.com/addons/detail/hnjfgommfnihplmlicjdfkheokdmnnep'; a.textContent = a.textContent.replace('Chrome', 'Edge'); });
+    // In Microsoft Edge: every store button goes to the Edge Add-ons store.
+    if (isEdge) {
+      review.href = EDGE_STORE;
+      document.querySelectorAll('[data-store]').forEach(function (a) { a.href = EDGE_STORE; a.textContent = a.textContent.replace('Chrome', 'Edge'); });
+    }
+    setFix(TIPS, true);
   })();
 </script>
 </body>
