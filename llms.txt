@@ -1,20 +1,17 @@
 # EarlyApply AI
 
-> EarlyApply AI is a Chrome and Edge browser extension for job seekers. Its LinkedIn Jobs filters and alerts are free and help find new jobs early. It also offers AI job fit checks and a resume for each job. It is not a job board, has no job listings of its own, and is not made by or affiliated with LinkedIn.
+> EarlyApply is a free Chrome and Edge browser extension for LinkedIn Jobs. It is free today: no account, no sign-up, no credits, no AI features. It helps you find new jobs early. It is not a job board, has no job listings of its own, and is not made by or affiliated with LinkedIn.
 
-## What it does
+## Available now (all free)
 - Filters LinkedIn job searches by how recently jobs were posted, such as the last 15 minutes or last hour
-- Lists a search newest first on LinkedIn's new AI job search
+- Lists a search newest first on LinkedIn's new AI job search (the ★ Newest jobs button)
 - Job Radar checks a search every few minutes and alerts you to new jobs. It needs the LinkedIn jobs tab to stay open
 - Can hide promoted, reposted, viewed and applied jobs, staffing agencies, and blocked companies or title words
 - Can show only Easy Apply jobs, or hide them
 - Saves your answers so you can copy them into Easy Apply forms. It never fills in or submits applications
-- The LinkedIn filters and alerts are free, with no account or sign-up
 
-## AI features
-- Checks how a job fits your saved profile and builds a resume PDF for that job, using Claude by Anthropic
-- Needs a Google sign-in (18 or older) and uses credits. See pricing
-- You read the result and apply yourself
+## Launching soon (not available yet, nothing to buy today)
+- An AI resume maker and job fit scores, using Claude by Anthropic. They will need a Google sign-in (18 or older) and use credits. The free LinkedIn filters and alerts above stay free.
 
 ## Install
 - [Chrome Web Store](https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo)
@@ -34,7 +31,7 @@
 - [How to choose a LinkedIn job search extension](https://earlyapplyai.com/how-to-choose-linkedin-job-search-extension)
 
 ## Pricing and policies
-- [Pricing](https://earlyapplyai.com/pricing)
+- [Pricing (the AI resume maker is launching soon; the extension is free today)](https://earlyapplyai.com/pricing)
 - [Privacy policy](https://earlyapplyai.com/privacy)
 - [Terms of Service](https://earlyapplyai.com/terms)
 - [Refund Policy](https://earlyapplyai.com/refund)
