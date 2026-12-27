@@ -1,0 +1,21 @@
+# Permanent redirects: each old .html address goes to the address without .html (one address per page).
+# bye.html is left out on purpose: the uninstall link carries a query string and I did not prove the 301 keeps it.
+/index.html / 301
+/filter-out-reposted-jobs-linkedin.html /filter-out-reposted-jobs-linkedin 301
+/hide-applied-jobs-linkedin.html /hide-applied-jobs-linkedin 301
+/hide-jobs-on-linkedin.html /hide-jobs-on-linkedin 301
+/hide-promoted-reposted-jobs-linkedin.html /hide-promoted-reposted-jobs-linkedin 301
+/how-to-choose-linkedin-job-search-extension.html /how-to-choose-linkedin-job-search-extension 301
+/how-to-use-earlyapply.html /how-to-use-earlyapply 301
+/linkedin-classic-job-search.html /linkedin-classic-job-search 301
+/linkedin-easy-apply-questions.html /linkedin-easy-apply-questions 301
+/linkedin-first-applicant-strategy.html /linkedin-first-applicant-strategy 301
+/linkedin-instant-job-alerts.html /linkedin-instant-job-alerts 301
+/linkedin-job-search-url-parameters.html /linkedin-job-search-url-parameters 301
+/linkedin-jobs-posted-last-hour.html /linkedin-jobs-posted-last-hour 301
+/linkedin-new-job-search-sort-by-most-recent.html /linkedin-new-job-search-sort-by-most-recent 301
+/pricing.html /pricing 301
+/privacy.html /privacy 301
+/refund.html /refund 301
+/support.html /support 301
+/terms.html /terms 301
