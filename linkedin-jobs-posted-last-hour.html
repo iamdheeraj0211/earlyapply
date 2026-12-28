@@ -23,7 +23,7 @@
   "headline": "How to see LinkedIn jobs posted in the last hour",
   "description": "Change f_TPR in the LinkedIn job search address to see jobs posted in the last hour, 30 minutes or 15 minutes.",
   "datePublished": "2026-10-23",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-28",
   "image": "https://earlyapplyai.com/img/share.jpg",
   "mainEntityOfPage": "https://earlyapplyai.com/linkedin-jobs-posted-last-hour",
   "author": { "@type": "Person", "name": "Dheeraj", "url": "https://iamdheeraj0211.github.io/", "sameAs": ["https://www.linkedin.com/in/iamdheeraj0211/"] },
@@ -35,6 +35,11 @@
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "LinkedIn only lets me filter the past 24 hours: how do I see only the newest jobs?",
+   "acceptedAnswer": { "@type": "Answer", "text": "LinkedIn's menu stops at Past 24 hours, and its AI search has no \"Most recent\" sort. Two ways work. Logged out (private window), add f_TPR=r3600 to the search address to see only jobs from the last hour; the list is not sorted, so read each \"posted X ago\" line. Logged in, the free EarlyApply extension's ★ Newest jobs button lists your search newest first, up to 50 jobs from the last 15 minutes to 12 hours." }
+  },
   {
    "@type": "Question",
    "name": "Can I filter LinkedIn jobs by the last hour?",
@@ -180,6 +185,8 @@
     </ol>
 
     <h2 id="quick-answers">Quick answers</h2>
+    <h3>LinkedIn only lets me filter the past 24 hours: how do I see only the newest jobs?</h3>
+    <p>LinkedIn's menu stops at Past 24 hours, and its AI search has no "Most recent" sort. Two ways work. Logged out (private window), add <code>f_TPR=r3600</code> to the search address to see only jobs from the last hour; the list is not sorted, so read each "posted X ago" line. Logged in, the free EarlyApply extension's <strong>★ Newest jobs</strong> button lists your search newest first, up to 50 jobs from the last 15 minutes to 12 hours.</p>
     <h3>Can you filter LinkedIn jobs by the last hour?</h3>
     <p>Not from the menu, which stops at Past 24 hours. In the search address, change <code>f_TPR=r86400</code> to <code>f_TPR=r3600</code> (3,600 seconds). It works only when you are logged out, for example in a private window. Logged in, LinkedIn's AI search treats anything shorter than 24 hours as 24 hours.</p>
     <h3>What does f_TPR=r3600 mean on LinkedIn?</h3>
