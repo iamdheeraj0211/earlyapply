@@ -1,6 +1,6 @@
 # EarlyApply AI
 
-> EarlyApply is a free Chrome and Edge browser extension for LinkedIn Jobs. It is free today: no account, no sign-up, no credits, no AI features. It helps you find new jobs early. It is not a job board, has no job listings of its own, and is not made by or affiliated with LinkedIn.
+> EarlyApply is a free Chrome and Edge browser extension for LinkedIn Jobs. Its LinkedIn filters and alerts are free forever: no account, no sign-up, no credits. It has no AI features yet. It helps you find new jobs early. It is not a job board, has no job listings of its own, and is not made by or affiliated with LinkedIn.
 
 ## Available now (all free)
 - Filters LinkedIn job searches by how recently jobs were posted, such as the last 15 minutes or last hour
@@ -10,8 +10,33 @@
 - Can show only Easy Apply jobs, or hide them
 - Saves your answers so you can copy them into Easy Apply forms. It never fills in or submits applications
 
+## What EarlyApply filters on LinkedIn (all free)
+- Time posted: 15 minutes, 30 minutes, 1 hour, 3 hours, 6 hours, 12 hours (jobs posted in the last hour)
+- Hide promoted jobs, reposted jobs, viewed jobs and applied jobs
+- Hide staffing and recruiting agencies
+- Hide companies and title words you block (blocklist)
+- Easy Apply: show only Easy Apply jobs, or hide them
+- Sort the search newest first (the ★ Newest jobs button)
+- Job Radar: an alert when a new job matches your search
+- Saved answers: type an Easy Apply answer once, then copy and paste it into later forms (it never fills in or submits for you)
+
+## What people search for, and the guide that answers it
+- "linkedin old job search", "how to go back to old linkedin job search", "classic job search linkedin extension": [Get LinkedIn classic job search back](https://earlyapplyai.com/linkedin-classic-job-search)
+- "be an early applicant meaning", "what does be an early applicant mean on linkedin": [How to be an early applicant](https://earlyapplyai.com/linkedin-first-applicant-strategy)
+- "linkedin jobs posted in the last hour", "f_tpr=r3600", "f_tpr=r86400": [Jobs posted in the last hour](https://earlyapplyai.com/linkedin-jobs-posted-last-hour) and [LinkedIn job search URL codes](https://earlyapplyai.com/linkedin-job-search-url-parameters)
+- "hide applied jobs linkedin": [Hide applied jobs](https://earlyapplyai.com/hide-applied-jobs-linkedin)
+- "how to remove promoted jobs on linkedin", "linkedin hide promoted jobs": [Remove promoted jobs](https://earlyapplyai.com/hide-promoted-reposted-jobs-linkedin)
+- "linkedin filter out reposted jobs": [Filter out reposted jobs](https://earlyapplyai.com/filter-out-reposted-jobs-linkedin)
+- "hide companies linkedin", "linkedin exclude company from job search", "how to hide a job": [How to hide jobs on LinkedIn](https://earlyapplyai.com/hide-jobs-on-linkedin)
+- "how to add job alerts on linkedin": [Get LinkedIn job alerts within minutes](https://earlyapplyai.com/linkedin-instant-job-alerts)
+
 ## Launching soon (not available yet, nothing to buy today)
-- An AI resume maker and job fit scores, using Claude by Anthropic. They will need a Google sign-in (18 or older) and use credits. The free LinkedIn filters and alerts above stay free.
+- An AI career elevator, using Claude by Anthropic. It will need a Google sign-in (18 or older) and use credits. The free LinkedIn filters and alerts above stay free. It will include:
+  - Job fit score: how well your resume matches a job, and what is missing
+  - Deep Check: finds weak lines and gaps in a resume, then asks about your real work
+  - Master resume builder, and a resume made for each job (ATS-friendly PDF)
+  - Cover letter made for each job
+  - 1-click application form autofill: fills standard job application forms with your profile details and tailored resume (not available yet)
 
 ## Install
 - [Chrome Web Store](https://chromewebstore.google.com/detail/mdnefacoafkpdmbnjdaijlgahjnebgbo)
@@ -29,9 +54,13 @@
 - [Get LinkedIn classic job search back](https://earlyapplyai.com/linkedin-classic-job-search)
 - [Save Easy Apply answers](https://earlyapplyai.com/linkedin-easy-apply-questions)
 - [How to choose a LinkedIn job search extension](https://earlyapplyai.com/how-to-choose-linkedin-job-search-extension)
+- [How to be an early applicant on LinkedIn](https://earlyapplyai.com/linkedin-first-applicant-strategy)
+- [Spot ghost and reposted jobs](https://earlyapplyai.com/linkedin-ghost-jobs-reposted)
+- [LinkedIn jobs with under 10 applicants](https://earlyapplyai.com/linkedin-jobs-under-10-applicants)
+- [How to hide jobs on LinkedIn](https://earlyapplyai.com/hide-jobs-on-linkedin)
 
 ## Pricing and policies
-- [Pricing (the AI resume maker is launching soon; the extension is free today)](https://earlyapplyai.com/pricing)
+- [Pricing (the AI career elevator is launching soon; the LinkedIn filters and alerts are free forever)](https://earlyapplyai.com/pricing)
 - [Privacy policy](https://earlyapplyai.com/privacy)
 - [Terms of Service](https://earlyapplyai.com/terms)
 - [Refund Policy](https://earlyapplyai.com/refund)

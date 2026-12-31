@@ -18,6 +18,9 @@ main#main.wrap, .footer .wrap { width: min(1120px, 100% - 40px); }
 /* Pricing: the first line must not touch the header. */
 body:has(.top__link[href="pricing"][aria-current]) main#main > :first-child { padding-top: 28px; }
 
+/* Guides: one "coming soon" line above the footer, same width as the header. */
+.soon-line { width: min(1120px, 100% - 40px); margin: 48px auto 0; padding: 0; color: #52665f; font: 400 15px/1.6 Inter, system-ui, sans-serif; }
+
 /* One footer for every page. */
 footer.bottom { display: block; width: 100%; max-width: none; margin: 64px 0 0; padding: 30px 0 40px; background: none; text-align: left; }
 footer.bottom .bottom__w { display: block; width: min(1120px, 100% - 40px); margin: 0 auto; padding: 0; font: 400 14px/1.7 Inter, system-ui, sans-serif; color: #52665f; }
