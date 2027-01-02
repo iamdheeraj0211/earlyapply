@@ -23,7 +23,7 @@
   "headline": "How to see LinkedIn jobs posted in the last hour",
   "description": "Change f_TPR in the LinkedIn job search address to see jobs posted in the last hour, 30 minutes or 15 minutes.",
   "datePublished": "2026-10-23",
-  "dateModified": "2026-12-28",
+  "dateModified": "2027-01-02",
   "image": "https://earlyapplyai.com/img/share.jpg",
   "mainEntityOfPage": "https://earlyapplyai.com/linkedin-jobs-posted-last-hour",
   "author": { "@type": "Person", "name": "Dheeraj", "url": "https://iamdheeraj0211.github.io/", "sameAs": ["https://www.linkedin.com/in/iamdheeraj0211/"] },
@@ -119,7 +119,7 @@
   <div>
     <span class="kicker">LinkedIn job search guide</span>
     <h1>How to see LinkedIn jobs posted in the last hour</h1>
-    <p class="byline">By <a href="https://iamdheeraj0211.github.io/">Dheeraj</a> · Tested Oct 2026 · Updated Dec 2026</p>
+    <p class="byline">By <a href="https://iamdheeraj0211.github.io/">Dheeraj</a> · Tested Oct 2026 · Updated Jan 2027</p>
     <div class="answer">
       <strong>Short answer:</strong> LinkedIn's menu stops at <b>Past 24 hours</b>. You can still see jobs from the last hour. Pick one of two ways.
     </div>
@@ -213,6 +213,7 @@
     <h2 id="how-we-tested">How we tested</h2>
     <ul class="notes">
       <li><strong>11 Dec 2026:</strong> a "sales" search with <code>f_TPR=r3600</code>. Logged out, the first 30 jobs were all from 22 minutes to "1 hour ago", and not in date order. Logged in, all 25 jobs on the first page were older than 1 hour, and the first one was 3 hours old.</li>
+      <li><strong>2 Jan 2027:</strong> a "customer support" search, logged in, in LinkedIn's AI search. With <code>f_TPR=r3600</code> (1 hour) we read the first 25 jobs. Only 7 were under 1 hour old, 18 were older, and the oldest was 23 hours. The same search with <code>f_TPR=r86400</code> (24 hours) gave the same kind of list: 96 results, and the oldest of the first 25 was 23 hours. With <code>f_TPR=r604800</code> (1 week) the first 25 went back 6 days, so that code does work. LinkedIn showed jobs near the account's city, not the place we typed. We did not re-test logged out this time.</li>
       <li><strong>Limits:</strong> LinkedIn changes often, and it shows different jobs to different people. If this does not match what you see, tell us.</li>
     </ul>
 
