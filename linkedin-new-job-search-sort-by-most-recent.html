@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LinkedIn New Job Search: Sort by Most Recent (2026)</title>
-<meta name="description" content="LinkedIn's new AI job search has no Most recent sort. See why fresh jobs get buried and how to list your search newest first, free. Tested Nov 2026.">
+<title>LinkedIn Jobs: Sort by Most Recent or Date Posted</title>
+<meta name="description" content="LinkedIn's new AI job search can't sort by most recent or by date posted. See why fresh jobs get buried and how to list your search newest first, free.">
 <link rel="canonical" href="https://earlyapplyai.com/linkedin-new-job-search-sort-by-most-recent">
 <meta name="theme-color" content="#f5f8f6">
 <meta property="og:title" content="LinkedIn's new job search can't sort by most recent. Here is the fix.">
@@ -23,7 +23,7 @@
   "headline": "LinkedIn new job search: how to sort by most recent",
   "description": "LinkedIn's new AI job search has no Most recent sort and rounds time filters up to 24 hours. How to list your search newest first.",
   "datePublished": "2026-11-22",
-  "dateModified": "2026-12-12",
+  "dateModified": "2027-01-02",
   "inLanguage": "en",
   "image": "https://earlyapplyai.com/img/share.jpg",
   "mainEntityOfPage": "https://earlyapplyai.com/linkedin-new-job-search-sort-by-most-recent",
@@ -45,6 +45,11 @@
    "@type": "Question",
    "name": "Does sortBy=DD work on the new LinkedIn job search?",
    "acceptedAnswer": { "@type": "Answer", "text": "No. We tested it in November 2026 and it changed nothing: the new search ignores sort codes in the address." }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I sort LinkedIn jobs by date posted?",
+   "acceptedAnswer": { "@type": "Answer", "text": "No. Date posted on LinkedIn's new job search is a filter (past month, past week, past 24 hours), not a sort. The jobs inside it are still ordered by relevance. To see your search newest first, use the Newest jobs button in the free EarlyApply extension." }
   },
   {
    "@type": "Question",
@@ -120,7 +125,7 @@
   <div>
     <span class="kicker">LinkedIn job search guide</span>
     <h1>LinkedIn new job search: how to sort by most recent</h1>
-    <p class="byline">By <a href="https://iamdheeraj0211.github.io/">Dheeraj</a> · Tested Nov 2026 · Updated Dec 2026</p>
+    <p class="byline">By <a href="https://iamdheeraj0211.github.io/">Dheeraj</a> · Tested Nov 2026 · Updated Jan 2027</p>
     <div class="toolbar">
       <img src="logo.png" alt="" width="40" height="40">
       <p><strong>Want your search newest first?</strong> EarlyApply adds a ★ Newest jobs button to LinkedIn.</p>
@@ -147,13 +152,15 @@
     <h2 id="quick-answers">Quick answers</h2>
     <h3>How do I sort LinkedIn jobs by most recent on the new job search?</h3>
     <p>You cannot with LinkedIn alone. The new AI-powered search orders results by relevance and has no Most recent option, and adding <code>sortBy=DD</code> to the address changes nothing. The free EarlyApply extension adds a <strong>&#9733; Newest jobs</strong> button that lists your search newest first, from LinkedIn's public job list, for the last 15 minutes to 12 hours.</p>
+    <h3>Can I sort LinkedIn jobs by date posted?</h3>
+    <p>No. On LinkedIn's new job search, Date posted is a filter, not a sort. It offers past month, past week and past 24 hours. It makes the list shorter, but the jobs in it are still ordered by relevance. In our 2 Jan 2027 test, a last-hour search gave only 7 jobs under one hour old in the first 25.</p>
     <h3>Does the Newest jobs list hide promoted or reposted jobs?</h3>
     <p>No. LinkedIn's public job list does not label promoted or reposted jobs, so EarlyApply cannot tell them apart in the Newest jobs list. Check the posted-time line on each job before you apply. On the normal LinkedIn results page, EarlyApply can hide cards that LinkedIn labels Promoted or Reposted.</p>
 
     <h2 id="why">Why LinkedIn's new job search hides fresh jobs</h2>
     <ul class="notes">
       <li><strong>No sort menu.</strong> The new search lives at <code>linkedin.com/jobs/search-results/</code>. It has no Most recent option, and we found no address code that adds one. We tested <code>sortBy=DD</code> in November 2026: it changed nothing.</li>
-      <li><strong>The time filter is rounded up.</strong> Ask for the last hour (<code>f_TPR=r3600</code>) and you get the 24-hour list. See <a href="linkedin-jobs-posted-last-hour">jobs posted in the last hour</a>.</li>
+      <li><strong>Date posted is a filter, not a sort.</strong> It offers past month, past week and past 24 hours. Ask for the last hour in the address (<code>f_TPR=r3600</code>) and you get the 24-hour list, still ordered by relevance. See <a href="linkedin-jobs-posted-last-hour">jobs posted in the last hour</a>.</li>
       <li><strong>Fresh jobs are spread out.</strong> In one of our tests, 9 jobs under one hour old were scattered over the first 200 results of a 24-hour search. Only 1 of them was on page 1 (25 jobs per page). The rest were on pages 2 to 8.</li>
     </ul>
     <p>That matters because the first applicants get seen first. A job you find after a day is often a job with hundreds of applicants.</p>
@@ -206,12 +213,14 @@
     <ul class="notes">
       <li><strong>November 2026:</strong> in a clean browser, <code>sortBy=DD</code> changed nothing.</li>
       <li><strong>11 Dec 2026:</strong> a "sales" search, logged out, with <code>sortBy=DD</code> added to the address. The list was not in date order: the first 30 jobs ranged from 22 minutes to "1 hour ago", mixed.</li>
+      <li><strong>2 Jan 2027:</strong> logged in, new search, last hour asked in the address (<code>f_TPR=r3600</code>): only 7 of the first 25 jobs were under one hour old; the oldest was 23 hours old. Same result as on our <a href="linkedin-jobs-posted-last-hour">last-hour page</a>.</li>
       <li><strong>Limits:</strong> LinkedIn changes often, and it shows different jobs to different people. If this does not match what you see, tell us.</li>
     </ul>
 
     <h2>Questions</h2>
     <details><summary>Why can't I sort LinkedIn jobs by most recent?</summary><p>LinkedIn's new AI-powered job search (the <code>/jobs/search-results/</code> page) shows results by relevance and has no Most recent option. The older classic search had a sort menu. When LinkedIn moves your account to the new search, the menu is gone.</p></details>
     <details><summary>Does sortBy=DD work on the new LinkedIn job search?</summary><p>No. We tested it in November 2026 and it changed nothing: the new search ignores sort codes in the address.</p></details>
+    <details><summary>Can I sort LinkedIn jobs by date posted?</summary><p>No. Date posted on LinkedIn's new job search is a filter (past month, past week, past 24 hours), not a sort. The jobs inside it are still ordered by relevance. To see your search newest first, use the <strong>★ Newest jobs</strong> button in the free EarlyApply extension.</p></details>
     <details><summary>How do I see the newest LinkedIn jobs on the new search?</summary><p>Install the free EarlyApply extension for Chrome or Edge and click the <strong>★ Newest jobs</strong> button in its bar on your LinkedIn search. It lists the same search newest first, from LinkedIn's public job list, up to 50 jobs from the last 15 minutes to 12 hours.</p></details>
     <details><summary>Does the Newest jobs list hide promoted or reposted jobs?</summary><p>No. LinkedIn's public list does not label promoted or reposted jobs, so EarlyApply cannot tell them apart there. Check the posted-time line on each job before you apply.</p></details>
     <details><summary>Which of my filters carry over to the Newest jobs list?</summary><p>Your keywords, location, distance, remote or on-site, Easy Apply, experience level, job type and company. The AI filter pills of the new search are not carried over.</p></details>
